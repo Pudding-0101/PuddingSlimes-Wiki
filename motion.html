@@ -301,7 +301,7 @@ async function select(i,p){
   for(const [k,label] of Object.entries(sets)){
    if(k==='sleep'&&![7,10].includes(i))continue;
    if(k==='inhale'&&![8,11].includes(i))continue;
-   if(!r.clips.has(k+'_pre')||phase==='_baby'&&!['drink','eat','call','sleep','inhale'].includes(k)||!phase&&k==='call')continue;
+   if(!r.clips.has(k+'_pre')||phase==='_baby'&&!['drink','eat','call','sleep','inhale','cc_working','grooming','shearing'].includes(k)||!phase&&k==='call')continue;
    $('list').add(new Option(label+' · 连续演示','@'+k));button('sets',label+' ▶',()=>{choose('@'+k);toggle(true)})
   }
  }
@@ -344,7 +344,12 @@ function paint(i){
  if(/^(shearing|grooming|hug)_/.test(name))s=!phase&&[13,15].includes(index)?.66:.95;
  if(name.startsWith('drink'))s=!phase&&[13,15].includes(index)?.85:1.17;
  if(group||phase==='_crystal')s=2;if(actor.id.startsWith('pudding_bionic_'))s=1.2;
- if(phase==='_baby')s=1.46;
+ if(phase==='_baby'){
+   // Keep one camera for entry, loop, exit and their aliases.
+   const babyView=name.startsWith('cc_working')?.68:name.startsWith('drink')?1.24:
+    /^(groom|ranching|shearing|shear_|split)/.test(name)?1.23:1.46;
+   s=babyView;
+  }
  if(clip==='split_pst'||clip==='jump'||clip==='walk_loop'||clip==='excited_loop')s*=.89;
  let leaps=/^(?:floor_floor|hover_hover|swim_swim|swim_hover)_(\d)_(-?\d)$/.exec(clip);
  if(leaps){
@@ -367,7 +372,10 @@ function paint(i){
  if(group&&name!=='ui')y-=s*groundOffset(actor.id.slice('pudding_item_'.length));
  const largeFacility=!phase&&[13,15].includes(index)&&/^(cc_working|drink)/.test(name);
  function facility(front){
-  if(!largeFacility)return stationGuide(ctx,name,x,y,s,mirrored,front);
+  if(!largeFacility){
+    const guide=phase!=='_baby'?name:/^(groom$|groom_|ranching_loop)/.test(name)?'grooming_loop':name.startsWith('shear_')?'shearing_loop':name;
+    return stationGuide(ctx,guide,x,y,s,mirrored,front)
+   }
   ctx.save();ctx.translate(x,y);ctx.scale(mirrored?-s:s,s);
   largeGuide(ctx,front,name.startsWith('drink'));ctx.restore()
  }
