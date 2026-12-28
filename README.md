@@ -11,9 +11,30 @@
 - [酒单与报价](https://pudding-0101.github.io/PuddingSlimes-Wiki/#winehub)、[无限贸易站](https://pudding-0101.github.io/PuddingSlimes-Wiki/#TradeStation)和[相变速查](https://pudding-0101.github.io/PuddingSlimes-Wiki/#phases)可直接跳转到相关物品、工艺和设备。
 - [动作图鉴](https://pudding-0101.github.io/PuddingSlimes-Wiki/#motion)收录 68 套角色、晶体和物品动画。建筑条目另有工作帧预览。
 
+## 浏览与分享
+
+用条目名称或配方原料搜索，打开条目后复制地址栏链接即可分享。页面按 **0.7.0** 整理，后续版本的内容可能尚未收录。
+
+[单独打开动作图鉴](https://pudding-0101.github.io/PuddingSlimes-Wiki/motion.html) 后，可在史莱姆与物品之间切换。选择角色后，可按其生长阶段查看成体、幼体或晶体动作，调整播放速度或转身。按钮、滑块和下拉列表获得焦点时，保留各自的键盘操作。动作仅供预览，寻路和交互以游戏内表现为准。
+
 ## 离线查阅
 
 [下载 ZIP](https://github.com/Pudding-0101/PuddingSlimes-Wiki/archive/refs/heads/main.zip) 后完整解压，保留文件名和相对位置，用新版 Chrome 或 Edge 打开 index.html。无需启动游戏。按 Enter 或空格放大已聚焦的插图，按 Esc 关闭。动作页在焦点离开控件后，可用空格暂停、左右方向键逐帧查看。
+
+## 文件与贡献
+
+本仓库是静态站点。GitHub Pages 从 `main` 根目录发布，请保留 `.nojekyll`。离线 ZIP 对应下载时的主分支。若浏览器限制本地文件加载，可在解压目录运行 `python -m http.server 8000 --bind 127.0.0.1`，再打开 [本地预览](http://127.0.0.1:8000/)。
+
+| 文件 | 用途 |
+| --- | --- |
+| `index.html` | 百科正文、分类、搜索与语言切换 |
+| `motion.html`、`*.bin.js` | 动作图鉴与动画数据 |
+| `supplies.html`、`supplies.json`、`supplies.csv` | 打印舱补给筛选与数据 |
+| `*.building.js`、`*.png` | 建筑工作帧、插图与贴图 |
+
+欢迎通过 [Pull Request](https://github.com/Pudding-0101/PuddingSlimes-Wiki/pulls) 提交勘误或改进。请注明适用的模组版本、条目链接和核对方式。修改页面时，请检查在线与离线打开、语言切换和旧链接。资源文件名区分大小写，改名时请同步更新引用。
+
+本仓库未附独立的许可文件。若需在其他项目中使用文字、贴图或动画，请先向相应权利人确认授权。
 
 ## English
 
