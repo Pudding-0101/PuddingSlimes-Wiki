@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>史莱姆动作图鉴 · KAnim</title>
+<link rel="icon" type="image/png" href="BlueSlime-pic.png"><title>史莱姆动作图鉴 · KAnim</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:#172a43;font:15px "Microsoft YaHei",sans-serif}
 main{max-width:1180px;padding:0 24px;margin:auto}
@@ -28,7 +28,7 @@ footer{padding:16px 0 24px;color:#596e84;font-size:13px;line-height:1.7}
 @media(max-width:880px){main{padding:0 9px}#layout{grid-template-columns:1fr}article{grid-row:1}aside,article{padding:12px}#cast{grid-template-columns:repeat(auto-fill,minmax(75px,1fr))}header{margin:16px 0 12px}h1{font-size:20px}small{font-size:12px}#file{font-size:11px}#list{max-width:47%}.row{gap:5px}button,select{padding:7px 10px}}
 </style>
 <main>
-<header><h1>史莱姆动作图鉴</h1><small>22 个变种　·　68 套 KAnim</small></header>
+<header><h1>史莱姆动作图鉴</h1><small><a href="index.html" target="_top">← 返回百科</a><br>0.7.0 · 富钛星残骸 V5<br>22 个变种 · 68 套 KAnim</small></header>
 <div id="layout">
 <aside>
  <div id="filters" class="row"><button aria-pressed="true">史莱姆</button><button>物品</button></div>
@@ -36,7 +36,7 @@ footer{padding:16px 0 24px;color:#596e84;font-size:13px;line-height:1.7}
 </aside>
 <article>
  <div class="row top"><div><h2 id="title">蓝史莱姆</h2><div id="file"></div></div><div id="stages" class="row"></div></div>
- <div id="stage"><canvas id="cv" width="1440" height="800"></canvas><span id="stamp"></span><button id="flip">转身 ↔</button></div>
+ <div id="stage"><canvas id="cv" width="1440" height="800" role="img" aria-label="史莱姆动作预览"></canvas><span id="stamp"></span><button id="flip">转身 ↔</button></div>
  <div id="timeline"><input type="range" id="seek" aria-label="帧位置" min="0" max="29" value="0"><output id="count"></output></div>
  <div class="row top"><div class="row"><button id="play">暂停</button><button id="prev" title="上一帧">‹</button><button id="next" title="下一帧">›</button><select id="speed" aria-label="速度"><option>0.25×</option><option>0.5×</option><option selected>1×</option><option>2×</option></select></div>
  <select id="list" aria-label="动作列表"></select></div>
@@ -45,7 +45,7 @@ footer{padding:16px 0 24px;color:#596e84;font-size:13px;line-height:1.7}
  <div id="quick" class="row"></div>
 </article>
 </div>
-<footer>直接读取内嵌的 KAnim 数据。空格切换播放，方向键逐帧查看。产晶体预演默认使用同种晶体。<br>设施为定位示意，画面按动作自动取景。游戏中的寻路、音效、碰撞与产物由模组控制。</footer>
+<footer>读取随百科附带的 KAnim 数据。空格切换播放，方向键逐帧查看。产晶体预演默认使用同种晶体。<br>设施为定位示意，画面按动作自动取景。游戏中的寻路、音效、碰撞与产物由模组控制。<br>史莱姆扩展包 0.7.0 · 68 套动作。</footer>
 </main>
 <script>
 'use strict';
@@ -200,7 +200,7 @@ function drawBirth(draw,c,crystal,baby,t,x,y,scale,flip){
  else show(baby,'idle_loop',Math.max(0,u-birth));
 }
 function groundOffset(key){return key==='gel'||key==='core'?50:60}
-const {assets,records}={"assets": {"pudding_blue_slime": [2373, "pudding_blue_slime.bin", "pudding_blue_slime.png"], "pudding_blue_slime_baby": [2378, "pudding_blue_slime_baby.bin", "pudding_blue_slime_baby.png"], "pudding_blue_slime_crystal": [1015, "pudding_blue_slime_crystal.bin", "pudding_blue_slime_crystal.png"], "pudding_verdant_slime": [2452, "pudding_verdant_slime.bin", "pudding_verdant_slime.png"], "pudding_verdant_slime_baby": [2457, "pudding_verdant_slime_baby.bin", "pudding_verdant_slime_baby.png"], "pudding_verdant_slime_crystal": [1018, "pudding_verdant_slime_crystal.bin", "pudding_verdant_slime_crystal.png"], "pudding_tidal_slime": [2451, "pudding_tidal_slime.bin", "pudding_tidal_slime.png"], "pudding_tidal_slime_baby": [2456, "pudding_tidal_slime_baby.bin", "pudding_tidal_slime_baby.png"], "pudding_tidal_slime_crystal": [1016, "pudding_tidal_slime_crystal.bin", "pudding_tidal_slime_crystal.png"], "pudding_amber_slime": [2374, "pudding_amber_slime.bin", "pudding_amber_slime.png"], "pudding_amber_slime_baby": [2379, "pudding_amber_slime_baby.bin", "pudding_amber_slime_baby.png"], "pudding_amber_slime_crystal": [1016, "pudding_amber_slime_crystal.bin", "pudding_amber_slime_crystal.png"], "pudding_frost_slime": [2449, "pudding_frost_slime.bin", "pudding_frost_slime.png"], "pudding_frost_slime_baby": [2454, "pudding_frost_slime_baby.bin", "pudding_frost_slime_baby.png"], "pudding_frost_slime_crystal": [1016, "pudding_frost_slime_crystal.bin", "pudding_frost_slime_crystal.png"], "pudding_mud_slime": [2372, "pudding_mud_slime.bin", "pudding_mud_slime.png"], "pudding_mud_slime_baby": [2377, "pudding_mud_slime_baby.bin", "pudding_mud_slime_baby.png"], "pudding_mud_slime_crystal": [1014, "pudding_mud_slime_crystal.bin", "pudding_mud_slime_crystal.png"], "pudding_smooth_slime": [2375, "pudding_smooth_slime.bin", "pudding_smooth_slime.png"], "pudding_smooth_slime_baby": [2380, "pudding_smooth_slime_baby.bin", "pudding_smooth_slime_baby.png"], "pudding_smooth_slime_crystal": [1017, "pudding_smooth_slime_crystal.bin", "pudding_smooth_slime_crystal.png"], "pudding_firefly_slime": [2616, "pudding_firefly_slime.bin", "pudding_firefly_slime.png"], "pudding_firefly_slime_baby": [2621, "pudding_firefly_slime_baby.bin", "pudding_firefly_slime_baby.png"], "pudding_firefly_slime_crystal": [1018, "pudding_firefly_slime_crystal.bin", "pudding_firefly_slime_crystal.png"], "pudding_mossy_slime": [3146, "pudding_mossy_slime.bin", "pudding_mossy_slime.png"], "pudding_mossy_slime_baby": [3151, "pudding_mossy_slime_baby.bin", "pudding_mossy_slime_baby.png"], "pudding_mossy_slime_crystal": [1016, "pudding_mossy_slime_crystal.bin", "pudding_mossy_slime_crystal.png"], "pudding_blazingsteel_slime": [2693, "pudding_blazingsteel_slime.bin", "pudding_blazingsteel_slime.png"], "pudding_blazingsteel_slime_baby": [2698, "pudding_blazingsteel_slime_baby.bin", "pudding_blazingsteel_slime_baby.png"], "pudding_blazingsteel_slime_crystal": [1023, "pudding_blazingsteel_slime_crystal.bin", "pudding_blazingsteel_slime_crystal.png"], "pudding_gamma_slime": [2622, "pudding_gamma_slime.bin", "pudding_gamma_slime.png"], "pudding_gamma_slime_baby": [2627, "pudding_gamma_slime_baby.bin", "pudding_gamma_slime_baby.png"], "pudding_gamma_slime_crystal": [1016, "pudding_gamma_slime_crystal.bin", "pudding_gamma_slime_crystal.png"], "pudding_resin_slime": [2850, "pudding_resin_slime.bin", "pudding_resin_slime.png"], "pudding_resin_slime_baby": [2855, "pudding_resin_slime_baby.bin", "pudding_resin_slime_baby.png"], "pudding_resin_slime_crystal": [1016, "pudding_resin_slime_crystal.bin", "pudding_resin_slime_crystal.png"], "pudding_starlight_slime": [2831, "pudding_starlight_slime.bin", "pudding_starlight_slime.png"], "pudding_starlight_slime_baby": [2836, "pudding_starlight_slime_baby.bin", "pudding_starlight_slime_baby.png"], "pudding_starlight_slime_crystal": [1020, "pudding_starlight_slime_crystal.bin", "pudding_starlight_slime_crystal.png"], "pudding_experiment_slime": [2684, "pudding_experiment_slime.bin", "pudding_experiment_slime.png"], "pudding_experiment_slime_baby": [2689, "pudding_experiment_slime_baby.bin", "pudding_experiment_slime_baby.png"], "pudding_experiment_slime_crystal": [1021, "pudding_experiment_slime_crystal.bin", "pudding_experiment_slime_crystal.png"], "pudding_princess_slime": [2533, "pudding_princess_slime.bin", "pudding_princess_slime.png"], "pudding_queen_slime": [2812, "pudding_queen_slime.bin", "pudding_queen_slime.png"], "pudding_pudding_slime": [2453, "pudding_pudding_slime.bin", "pudding_pudding_slime.png"], "pudding_pudding_slime_baby": [2458, "pudding_pudding_slime_baby.bin", "pudding_pudding_slime_baby.png"], "pudding_pudding_slime_crystal": [1018, "pudding_pudding_slime_crystal.bin", "pudding_pudding_slime_crystal.png"], "pudding_item_gel": [192, "pudding_item_gel.bin", "pudding_item_gel.png"], "pudding_item_core": [193, "pudding_item_core.bin", "pudding_item_core.png"], "pudding_item_jelly": [194, "pudding_item_jelly.bin", "pudding_item_jelly.png"], "pudding_item_berry": [194, "pudding_item_berry.bin", "pudding_item_berry.png"], "pudding_item_gummy": [194, "pudding_item_gummy.bin", "pudding_item_gummy.png"], "pudding_item_rainbow": [196, "pudding_item_rainbow.bin", "pudding_item_rainbow.png"], "pudding_lightning_slime": [3213, "pudding_lightning_slime.bin", "pudding_lightning_slime.png"], "pudding_lightning_slime_baby": [3218, "pudding_lightning_slime_baby.bin", "pudding_lightning_slime_baby.png"], "pudding_lightning_slime_crystal": [1020, "pudding_lightning_slime_crystal.bin", "pudding_lightning_slime_crystal.png"], "pudding_cat_slime": [2752, "pudding_cat_slime.bin", "pudding_cat_slime.png"], "pudding_bionic_slime_1": [2340, "pudding_bionic_slime_1.bin", "pudding_bionic_slime_1.png"], "pudding_bionic_slime_2": [2340, "pudding_bionic_slime_2.bin", "pudding_bionic_slime_2.png"], "pudding_bionic_slime_3": [2498, "pudding_bionic_slime_3.bin", "pudding_bionic_slime_3.png"], "pudding_cat_slime_baby": [2669, "pudding_cat_slime_baby.bin", "pudding_cat_slime_baby.png"], "pudding_cat_slime_crystal": [1014, "pudding_cat_slime_crystal.bin", "pudding_cat_slime_crystal.png"], "pudding_item_bio_battery": [200, "pudding_item_bio_battery.bin", "pudding_item_bio_battery.png"], "pudding_item_fossil_egg": [199, "pudding_item_fossil_egg.bin", "pudding_item_fossil_egg.png"], "pudding_item_lightning_core": [203, "pudding_item_lightning_core.bin", "pudding_item_lightning_core.png"], "pudding_item_fluoritepowder": [203, "pudding_item_fluoritepowder.bin", "pudding_item_fluoritepowder.png"], "pudding_item_santahat": [197, "pudding_item_santahat.bin", "pudding_item_santahat.png"], "pudding_item_tungstensteel": [202, "pudding_item_tungstensteel.bin", "pudding_item_tungstensteel.png"]}, "records": [["pudding_blue_slime", "蓝"], ["pudding_verdant_slime", "翠绿"], ["pudding_tidal_slime", "潮汐"], ["pudding_amber_slime", "琥珀"], ["pudding_frost_slime", "霜晶"], ["pudding_mud_slime", "淤泥"], ["pudding_smooth_slime", "光滑"], ["pudding_firefly_slime", "流萤"], ["pudding_mossy_slime", "绒苔"], ["pudding_blazingsteel_slime", "炽钢"], ["pudding_gamma_slime", "伽马"], ["pudding_resin_slime", "脂晶"], ["pudding_starlight_slime", "星辉"], ["pudding_experiment_slime", "实验体"], ["pudding_princess_slime", "公主"], ["pudding_queen_slime", "皇后"], ["pudding_pudding_slime", "布丁"], ["pudding_item_gel", "凝胶"], ["pudding_item_core", "核心"], ["pudding_item_jelly", "史莱姆果冻"], ["pudding_item_berry", "浆果果冻"], ["pudding_item_gummy", "史莱姆软糖"], ["pudding_item_rainbow", "缤纷果冻"], ["pudding_lightning_slime", "闪电"], ["pudding_cat_slime", "圣诞猫猫"], ["pudding_bionic_slime_1", "初级仿生"], ["pudding_bionic_slime_2", "中级仿生"], ["pudding_bionic_slime_3", "高级仿生"], ["pudding_item_bio_battery", "生物电池"], ["pudding_item_fossil_egg", "尘封化石蛋"], ["pudding_item_lightning_core", "闪电核心"], ["pudding_item_fluoritepowder", "萤石粉"], ["pudding_item_santahat", "圣诞帽"], ["pudding_item_tungstensteel", "钨钢合金"]]};
+const {assets,records}={"assets":{"pudding_blue_slime":[2373,"pudding_blue_slime.bin","pudding_blue_slime.png"],"pudding_blue_slime_baby":[2378,"pudding_blue_slime_baby.bin","pudding_blue_slime_baby.png"],"pudding_blue_slime_crystal":[1015,"pudding_blue_slime_crystal.bin","pudding_blue_slime_crystal.png"],"pudding_verdant_slime":[2452,"pudding_verdant_slime.bin","pudding_verdant_slime.png"],"pudding_verdant_slime_baby":[2457,"pudding_verdant_slime_baby.bin","pudding_verdant_slime_baby.png"],"pudding_verdant_slime_crystal":[1018,"pudding_verdant_slime_crystal.bin","pudding_verdant_slime_crystal.png"],"pudding_tidal_slime":[2451,"pudding_tidal_slime.bin","pudding_tidal_slime.png"],"pudding_tidal_slime_baby":[2456,"pudding_tidal_slime_baby.bin","pudding_tidal_slime_baby.png"],"pudding_tidal_slime_crystal":[1016,"pudding_tidal_slime_crystal.bin","pudding_tidal_slime_crystal.png"],"pudding_amber_slime":[2374,"pudding_amber_slime.bin","pudding_amber_slime.png"],"pudding_amber_slime_baby":[2379,"pudding_amber_slime_baby.bin","pudding_amber_slime_baby.png"],"pudding_amber_slime_crystal":[1016,"pudding_amber_slime_crystal.bin","pudding_amber_slime_crystal.png"],"pudding_frost_slime":[2449,"pudding_frost_slime.bin","pudding_frost_slime.png"],"pudding_frost_slime_baby":[2454,"pudding_frost_slime_baby.bin","pudding_frost_slime_baby.png"],"pudding_frost_slime_crystal":[1016,"pudding_frost_slime_crystal.bin","pudding_frost_slime_crystal.png"],"pudding_mud_slime":[2372,"pudding_mud_slime.bin","pudding_mud_slime.png"],"pudding_mud_slime_baby":[2377,"pudding_mud_slime_baby.bin","pudding_mud_slime_baby.png"],"pudding_mud_slime_crystal":[1014,"pudding_mud_slime_crystal.bin","pudding_mud_slime_crystal.png"],"pudding_smooth_slime":[2375,"pudding_smooth_slime.bin","pudding_smooth_slime.png"],"pudding_smooth_slime_baby":[2380,"pudding_smooth_slime_baby.bin","pudding_smooth_slime_baby.png"],"pudding_smooth_slime_crystal":[1017,"pudding_smooth_slime_crystal.bin","pudding_smooth_slime_crystal.png"],"pudding_firefly_slime":[2616,"pudding_firefly_slime.bin","pudding_firefly_slime.png"],"pudding_firefly_slime_baby":[2621,"pudding_firefly_slime_baby.bin","pudding_firefly_slime_baby.png"],"pudding_firefly_slime_crystal":[1018,"pudding_firefly_slime_crystal.bin","pudding_firefly_slime_crystal.png"],"pudding_mossy_slime":[3146,"pudding_mossy_slime.bin","pudding_mossy_slime.png"],"pudding_mossy_slime_baby":[3151,"pudding_mossy_slime_baby.bin","pudding_mossy_slime_baby.png"],"pudding_mossy_slime_crystal":[1016,"pudding_mossy_slime_crystal.bin","pudding_mossy_slime_crystal.png"],"pudding_blazingsteel_slime":[2693,"pudding_blazingsteel_slime.bin","pudding_blazingsteel_slime.png"],"pudding_blazingsteel_slime_baby":[2698,"pudding_blazingsteel_slime_baby.bin","pudding_blazingsteel_slime_baby.png"],"pudding_blazingsteel_slime_crystal":[1023,"pudding_blazingsteel_slime_crystal.bin","pudding_blazingsteel_slime_crystal.png"],"pudding_gamma_slime":[2622,"pudding_gamma_slime.bin","pudding_gamma_slime.png"],"pudding_gamma_slime_baby":[2627,"pudding_gamma_slime_baby.bin","pudding_gamma_slime_baby.png"],"pudding_gamma_slime_crystal":[1016,"pudding_gamma_slime_crystal.bin","pudding_gamma_slime_crystal.png"],"pudding_resin_slime":[2850,"pudding_resin_slime.bin","pudding_resin_slime.png"],"pudding_resin_slime_baby":[2855,"pudding_resin_slime_baby.bin","pudding_resin_slime_baby.png"],"pudding_resin_slime_crystal":[1016,"pudding_resin_slime_crystal.bin","pudding_resin_slime_crystal.png"],"pudding_starlight_slime":[2831,"pudding_starlight_slime.bin","pudding_starlight_slime.png"],"pudding_starlight_slime_baby":[2836,"pudding_starlight_slime_baby.bin","pudding_starlight_slime_baby.png"],"pudding_starlight_slime_crystal":[1020,"pudding_starlight_slime_crystal.bin","pudding_starlight_slime_crystal.png"],"pudding_experiment_slime":[2684,"pudding_experiment_slime.bin","pudding_experiment_slime.png"],"pudding_experiment_slime_baby":[2689,"pudding_experiment_slime_baby.bin","pudding_experiment_slime_baby.png"],"pudding_experiment_slime_crystal":[1021,"pudding_experiment_slime_crystal.bin","pudding_experiment_slime_crystal.png"],"pudding_princess_slime":[2533,"pudding_princess_slime.bin","pudding_princess_slime.png"],"pudding_queen_slime":[2812,"pudding_queen_slime.bin","pudding_queen_slime.png"],"pudding_pudding_slime":[2453,"pudding_pudding_slime.bin","pudding_pudding_slime.png"],"pudding_pudding_slime_baby":[2458,"pudding_pudding_slime_baby.bin","pudding_pudding_slime_baby.png"],"pudding_pudding_slime_crystal":[1018,"pudding_pudding_slime_crystal.bin","pudding_pudding_slime_crystal.png"],"pudding_item_gel":[197,"pudding_item_gel.bin","pudding_item_gel.png"],"pudding_item_core":[193,"pudding_item_core.bin","pudding_item_core.png"],"pudding_item_jelly":[194,"pudding_item_jelly.bin","pudding_item_jelly.png"],"pudding_item_berry":[194,"pudding_item_berry.bin","pudding_item_berry.png"],"pudding_item_gummy":[194,"pudding_item_gummy.bin","pudding_item_gummy.png"],"pudding_item_rainbow":[196,"pudding_item_rainbow.bin","pudding_item_rainbow.png"],"pudding_lightning_slime":[3213,"pudding_lightning_slime.bin","pudding_lightning_slime.png"],"pudding_lightning_slime_baby":[3218,"pudding_lightning_slime_baby.bin","pudding_lightning_slime_baby.png"],"pudding_lightning_slime_crystal":[1020,"pudding_lightning_slime_crystal.bin","pudding_lightning_slime_crystal.png"],"pudding_cat_slime":[2752,"pudding_cat_slime.bin","pudding_cat_slime.png"],"pudding_bionic_slime_1":[2340,"pudding_bionic_slime_1.bin","pudding_bionic_slime_1.png"],"pudding_bionic_slime_2":[2340,"pudding_bionic_slime_2.bin","pudding_bionic_slime_2.png"],"pudding_bionic_slime_3":[2498,"pudding_bionic_slime_3.bin","pudding_bionic_slime_3.png"],"pudding_cat_slime_baby":[2669,"pudding_cat_slime_baby.bin","pudding_cat_slime_baby.png"],"pudding_cat_slime_crystal":[1014,"pudding_cat_slime_crystal.bin","pudding_cat_slime_crystal.png"],"pudding_item_bio_battery":[200,"pudding_item_bio_battery.bin","pudding_item_bio_battery.png"],"pudding_item_fossil_egg":[199,"pudding_item_fossil_egg.bin","pudding_item_fossil_egg.png"],"pudding_item_lightning_core":[203,"pudding_item_lightning_core.bin","pudding_item_lightning_core.png"],"pudding_item_fluoritepowder":[203,"pudding_item_fluoritepowder.bin","pudding_item_fluoritepowder.png"],"pudding_item_santahat":[197,"pudding_item_santahat.bin","pudding_item_santahat.png"],"pudding_item_tungstensteel":[202,"pudding_item_tungstensteel.bin","pudding_item_tungstensteel.png"]},"records":[["pudding_blue_slime","蓝"],["pudding_verdant_slime","翠绿"],["pudding_tidal_slime","潮汐"],["pudding_amber_slime","琥珀"],["pudding_frost_slime","霜晶"],["pudding_mud_slime","淤泥"],["pudding_smooth_slime","光滑"],["pudding_firefly_slime","流萤"],["pudding_mossy_slime","绒苔"],["pudding_blazingsteel_slime","炽钢"],["pudding_gamma_slime","伽马"],["pudding_resin_slime","脂晶"],["pudding_starlight_slime","星辉"],["pudding_experiment_slime","实验体"],["pudding_princess_slime","公主"],["pudding_queen_slime","皇后"],["pudding_pudding_slime","布丁"],["pudding_item_gel","史莱姆凝胶"],["pudding_item_core","核心"],["pudding_item_jelly","史莱姆果冻"],["pudding_item_berry","浆果果冻"],["pudding_item_gummy","史莱姆软糖"],["pudding_item_rainbow","缤纷果冻"],["pudding_lightning_slime","闪电"],["pudding_cat_slime","圣诞猫猫"],["pudding_bionic_slime_1","初级仿生"],["pudding_bionic_slime_2","中级仿生"],["pudding_bionic_slime_3","高级仿生"],["pudding_item_bio_battery","生物电池"],["pudding_item_fossil_egg","尘封化石蛋"],["pudding_item_lightning_core","闪电核心"],["pudding_item_fluoritepowder","萤石粉"],["pudding_item_santahat","圣诞帽"],["pudding_item_tungstensteel","钨钢合金"]]};
 const $=id=>document.getElementById(id);
 const ctx=$('cv').getContext('2d'),cache=new Map();
 // A local script can also open from a directly unzipped copy.
@@ -212,7 +212,7 @@ function loadPack(file){
     const source=atob(tag.payload);
     const bytes=new Uint8Array(source.length);
     for(let i=0;i<source.length;i++) bytes[i]=source.charCodeAt(i);
-    resolve(bytes);
+    bytes.atlas=tag.atlas;resolve(bytes);
    }catch(error){reject(error)}
    finally{tag.remove()}
   };
@@ -228,7 +228,7 @@ async function openAsset(id){
  const stream=new Blob([buffer]).stream().pipeThrough(new DecompressionStream('gzip'));
  const bytes=new Uint8Array(await new Response(stream).arrayBuffer());
  const bank=decode(bytes.subarray(0,offset),bytes.subarray(offset));
- const im=bank.im=new Image();im.src=png;await im.decode();
+ const im=bank.im=new Image();im.src=buffer.atlas||png;await im.decode();
  bank.egg=Array.from(bank.art.values()).find(v=>v.name==='egg01')?.[0];
  if(cache.size>5)cache.delete(cache.keys().next().value);
  if(id==='pudding_blazingsteel_slime_baby')for(const k of bank.clips.keys())if(/^(smelt|steel_loop|refining_loop)/.test(k))bank.clips.delete(k);
@@ -247,22 +247,49 @@ const robotLabels={"blink":"眨眼","charge_pre":"开始充电","charging_loop":
  const b=document.createElement('button');b.textContent=title;b.onclick=fn;b.setAttribute('aria-pressed',active);$(container).append(b);return b
 }
 const thumbs=new Map();const isItem=i=>records[i][0].startsWith("pudding_item_");
-function galleryThumb(id,img){
-  img.style.background='none';
-  const cv=document.createElement('canvas');cv.width=132;cv.height=122;cv.style.width='66px';cv.style.height='61px';img.append(cv);
-  const cached=thumbs.get(id);
-  if(cached){cv.getContext('2d').drawImage(cached,0,0);return}
-  openAsset(id).then(r=>{
-   const c=document.createElement('canvas');c.width=c.height=640;
-   const ctx=c.getContext('2d');draw(ctx,r,r.clips.has('idle_loop')?'idle_loop':'object',0,320,430,1,true);
-   const d=ctx.getImageData(0,0,640,640).data;
-   let x=640,y=640,u=0,v=0;
-   for(let i=0;i<409600;i++)if(d[i*4+3]>12){const j=i%640,k=Math.floor(i/640);x=Math.min(x,j);u=Math.max(u,j);y=Math.min(y,k);v=Math.max(v,k)}
-   let w=u-x+3,h=v-y+3,s=Math.min(120/w,110/h);
-   cv.getContext('2d').drawImage(c,x-1,y-1,w,h,66-w*s/2,61-h*s/2,w*s,h*s);
-   thumbs.set(id,cv);
-  });
+// For file:// PNGs, canvas reads can be restricted. Use the transformed
+// corners of each visible sprite with the same origin and flip as draw().
+function thumbBounds(r,clip,ctx){
+ try{
+  const pixels=ctx.getImageData(0,0,640,640).data;
+  let x=640,y=640,right=-1,bottom=-1;
+  for(let i=3;i<pixels.length;i+=4){
+   if(pixels[i]<=12)continue;
+   const px=(i>>2)%640,py=Math.floor(i/2560);
+   x=Math.min(x,px);y=Math.min(y,py);right=Math.max(right,px);bottom=Math.max(bottom,py);
+  }
+  if(right>=x && bottom>=y)return [x-1,y-1,right-x+3,bottom-y+3];
+ }catch(err){
+  if(err.name!=='SecurityError')throw err;
  }
+ let left=640,top=640,right=0,bottom=0;
+ for(const part of r.frame(clip,0)){
+  if(!part.s||part.alpha===0||(part.name.startsWith('scale_')&&Number(part.name.slice(6))>=5))continue;
+  const {x,y,w,h}=part.s,[a,b,c,d,tx,ty]=part.m;
+  const cx=320-(a*x+c*y+tx),cy=430+b*x+d*y+ty;
+  const dx=(Math.abs(a*w)+Math.abs(c*h))/2,dy=(Math.abs(b*w)+Math.abs(d*h))/2;
+  left=Math.min(left,cx-dx);right=Math.max(right,cx+dx);
+  top=Math.min(top,cy-dy);bottom=Math.max(bottom,cy+dy);
+ }
+ left=Math.max(0,Math.floor(left)-3);top=Math.max(0,Math.floor(top)-3);
+ right=Math.min(640,Math.ceil(right)+3);bottom=Math.min(640,Math.ceil(bottom)+3);
+ return right>left&&bottom>top?[left,top,right-left,bottom-top]:[0,0,640,640];
+}
+function galleryThumb(id,img){
+ img.style.background='none';
+ const cv=document.createElement('canvas');cv.width=132;cv.height=122;
+ cv.style.width='66px';cv.style.height='61px';cv.setAttribute('aria-hidden','true');img.append(cv);
+ const dest=cv.getContext('2d');
+ if(thumbs.has(id)){dest.drawImage(thumbs.get(id),0,0);return}
+ openAsset(id).then(r=>{
+  const c=document.createElement('canvas');c.width=c.height=640;
+  const ctx=c.getContext('2d'),clip=r.clips.has('idle_loop')?'idle_loop':'object';
+  draw(ctx,r,clip,0,320,430,1,true);
+  const [x,y,w,h]=thumbBounds(r,clip,ctx),scale=Math.min(120/w,110/h);
+  dest.drawImage(c,x,y,w,h,(132-w*scale)/2,(122-h*scale)/2,w*scale,h*scale);
+  thumbs.set(id,cv);
+ }).catch(()=>{img.title='缩略图暂时无法加载，请确认图鉴资源完整。'});
+}
 function picker(){
  $('cast').replaceChildren();
  Array.from($('filters').children).forEach((b,i)=>{b.setAttribute('aria-pressed',group===i);b.onclick=()=>{group=i;select(records.findIndex((_,j)=>isItem(j)===!!i),'')}});
@@ -411,7 +438,7 @@ $('coat').onchange=()=>{
 };
 $('flip').onclick=()=>{flip=!flip;paint(frame)};
 $('seek').oninput=e=>move(Number(e.target.value)-frame);
-document.onkeydown=e=>{if(e.target.tagName==='SELECT')return;if(e.code==='Space'){e.preventDefault();toggle(!playing)}if(['ArrowLeft','ArrowRight'].includes(e.code)){e.preventDefault();move(e.code==='ArrowRight'?1:-1)}};
+document.onkeydown=e=>{if(e.defaultPrevented||e.isComposing||e.altKey||e.ctrlKey||e.metaKey||e.target.isContentEditable||e.target.closest?.('input,select,textarea,button,a,summary,[role="button"]'))return;if(e.code==='Space'){e.preventDefault();toggle(!playing)}if(['ArrowLeft','ArrowRight'].includes(e.code)){e.preventDefault();move(e.code==='ArrowRight'?1:-1)}};
 window.onunhandledrejection=e=>$('stamp').textContent=String(e.reason);
-select(Math.max(0,records.findIndex(x=>x[0]===location.hash.slice(1))),'');requestAnimationFrame(tick)
+const request=location.hash.slice(1).replace(/^pudding_item_slimegel$/,'pudding_item_gel'),stageRequest=request.match(/(_crystal|_baby)$/)?.[0]||'',baseRequest=stageRequest?request.slice(0,-stageRequest.length):request;select(Math.max(0,records.findIndex(x=>x[0]===baseRequest)),stageRequest);requestAnimationFrame(tick)
 </script></html>
