@@ -28,7 +28,7 @@ footer{padding:16px 0 24px;color:#596e84;font-size:13px;line-height:1.7}
 @media(max-width:880px){main{padding:0 9px}#layout{grid-template-columns:1fr}article{grid-row:1}aside,article{padding:12px}#cast{grid-template-columns:repeat(auto-fill,minmax(75px,1fr))}header{margin:16px 0 12px}h1{font-size:20px}small{font-size:12px}#file{font-size:11px}#list{max-width:47%}.row{gap:5px}button,select{padding:7px 10px}}
 </style>
 <main>
-<header><h1>史莱姆动作图鉴</h1><small>22 个变种　·　68 套 KAnim</small></header>
+<header><h1>史莱姆动作图鉴</h1><small><a href="index.html" target="_top">← 返回百科</a><br>0.6.1 R37 快照<br>22 个变种 · 68 套 KAnim</small></header>
 <div id="layout">
 <aside>
  <div id="filters" class="row"><button aria-pressed="true">史莱姆</button><button>物品</button></div>
@@ -36,7 +36,7 @@ footer{padding:16px 0 24px;color:#596e84;font-size:13px;line-height:1.7}
 </aside>
 <article>
  <div class="row top"><div><h2 id="title">蓝史莱姆</h2><div id="file"></div></div><div id="stages" class="row"></div></div>
- <div id="stage"><canvas id="cv" width="1440" height="800"></canvas><span id="stamp"></span><button id="flip">转身 ↔</button></div>
+  <div id="stage"><canvas id="cv" width="1440" height="800" role="img" aria-label="史莱姆动作预览画布"></canvas><span id="stamp"></span><button id="flip">转身 ↔</button></div>
  <div id="timeline"><input type="range" id="seek" aria-label="帧位置" min="0" max="29" value="0"><output id="count"></output></div>
  <div class="row top"><div class="row"><button id="play">暂停</button><button id="prev" title="上一帧">‹</button><button id="next" title="下一帧">›</button><select id="speed" aria-label="速度"><option>0.25×</option><option>0.5×</option><option selected>1×</option><option>2×</option></select></div>
  <select id="list" aria-label="动作列表"></select></div>
@@ -45,7 +45,7 @@ footer{padding:16px 0 24px;color:#596e84;font-size:13px;line-height:1.7}
  <div id="quick" class="row"></div>
 </article>
 </div>
-<footer>直接读取内嵌的 KAnim 数据。空格切换播放，方向键逐帧查看。产晶体预演默认使用同种晶体。<br>设施为定位示意，画面按动作自动取景。游戏中的寻路、音效、碰撞与产物由模组控制。</footer>
+<footer>直接读取内嵌的 KAnim 数据。空格切换播放，方向键逐帧查看。产晶体预演默认使用同种晶体。<br>设施为定位示意，画面按动作自动取景。游戏中的寻路、音效、碰撞与产物由模组控制。<br>本页是 0.6.1 R37 的内容快照；后续版本可能尚未收录，请以游戏内实际版本为准。</footer>
 </main>
 <script>
 'use strict';
@@ -254,12 +254,28 @@ function galleryThumb(id,img){
   if(cached){cv.getContext('2d').drawImage(cached,0,0);return}
   openAsset(id).then(r=>{
    const c=document.createElement('canvas');c.width=c.height=640;
-   const ctx=c.getContext('2d');draw(ctx,r,r.clips.has('idle_loop')?'idle_loop':'object',0,320,430,1,true);
-   const d=ctx.getImageData(0,0,640,640).data;
-   let x=640,y=640,u=0,v=0;
-   for(let i=0;i<409600;i++)if(d[i*4+3]>12){const j=i%640,k=Math.floor(i/640);x=Math.min(x,j);u=Math.max(u,j);y=Math.min(y,k);v=Math.max(v,k)}
-   let w=u-x+3,h=v-y+3,s=Math.min(120/w,110/h);
-   cv.getContext('2d').drawImage(c,x-1,y-1,w,h,66-w*s/2,61-h*s/2,w*s,h*s);
+   const clip=r.clips.has('idle_loop')?'idle_loop':'object';
+   const ctx=c.getContext('2d');draw(ctx,r,clip,0,320,430,1,true);
+   let box=[0,0,640,640];
+   try{
+    const d=ctx.getImageData(0,0,640,640).data;
+    let x=640,y=640,u=0,v=0;
+    for(let i=0;i<409600;i++)if(d[i*4+3]>12){const j=i%640,k=Math.floor(i/640);x=Math.min(x,j);u=Math.max(u,j);y=Math.min(y,k);v=Math.max(v,k)}
+    if(u>=x&&v>=y)box=[x-1,y-1,u-x+3,v-y+3];
+   }catch(error){
+    if(error.name!=='SecurityError')throw error;
+    let l=Infinity,t=Infinity,u=-Infinity,v=-Infinity;
+    for(const {name,s,m} of r.frame(clip,0)){
+     if(!s||name.startsWith('scale_')&&Number(name.slice(6))>=5)continue;
+     const [a,b,c,d,e,f]=m;
+     for(const x of [s.x-s.w/2,s.x+s.w/2])for(const y of [s.y-s.h/2,s.y+s.h/2]){
+      const X=a*x+c*y+e,Y=b*x+d*y+f;l=Math.min(l,X);t=Math.min(t,Y);u=Math.max(u,X);v=Math.max(v,Y)
+     }
+    }
+    if(Number.isFinite(l)){const x=Math.max(0,Math.floor(316-u)),y=Math.max(0,Math.floor(426+t));box=[x,y,Math.min(640-x,Math.ceil(u-l+8)),Math.min(640-y,Math.ceil(v-t+8))]}
+   }
+   const [sx,sy,sw,sh]=box,s=Math.min(120/sw,110/sh);
+   cv.getContext('2d').drawImage(c,sx,sy,sw,sh,66-sw*s/2,61-sh*s/2,sw*s,sh*s);
    thumbs.set(id,cv);
   });
  }
@@ -411,7 +427,7 @@ $('coat').onchange=()=>{
 };
 $('flip').onclick=()=>{flip=!flip;paint(frame)};
 $('seek').oninput=e=>move(Number(e.target.value)-frame);
-document.onkeydown=e=>{if(e.target.tagName==='SELECT')return;if(e.code==='Space'){e.preventDefault();toggle(!playing)}if(['ArrowLeft','ArrowRight'].includes(e.code)){e.preventDefault();move(e.code==='ArrowRight'?1:-1)}};
+document.onkeydown=e=>{if(e.target.closest?.('input,select,textarea,button,a,summary,[contenteditable="true"]'))return;if(e.code==='Space'){e.preventDefault();toggle(!playing)}if(['ArrowLeft','ArrowRight'].includes(e.code)){e.preventDefault();move(e.code==='ArrowRight'?1:-1)}};
 window.onunhandledrejection=e=>$('stamp').textContent=String(e.reason);
 select(Math.max(0,records.findIndex(x=>x[0]===location.hash.slice(1))),'');requestAnimationFrame(tick)
 </script></html>
