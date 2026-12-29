@@ -15,6 +15,8 @@
 
 用条目名称或配方原料搜索，打开条目后复制地址栏链接即可分享。页面按 **0.7.0** 整理，后续版本的内容可能尚未收录。
 
+右上角可切换亮色与暗色主题。首次打开时跟随系统设置，浏览器允许时会记住你的选择。即使浏览器禁用本地存储，百科与内嵌动作图鉴也会在当前页面内同步切换。
+
 [单独打开动作图鉴](https://pudding-0101.github.io/PuddingSlimes-Wiki/motion.html) 后，可在史莱姆与物品之间切换。选择角色后，可按其生长阶段查看成体、幼体或晶体动作，调整播放速度或转身。按钮、滑块和下拉列表获得焦点时，保留各自的键盘操作。动作仅供预览，寻路和交互以游戏内表现为准。
 
 ## 离线查阅
@@ -28,9 +30,16 @@
 | 文件 | 用途 |
 | --- | --- |
 | `index.html` | 百科正文、分类、搜索与语言切换 |
-| `motion.html`、`*.bin.js` | 动作图鉴与动画数据 |
-| `supplies.html`、`supplies.json`、`supplies.csv` | 打印舱补给筛选与数据 |
-| `*.building.js`、`*.png` | 建筑工作帧、插图与贴图 |
+| `motion.html` | 动作图鉴与逐帧预览 |
+| `supplies.html` | 打印舱补给筛选 |
+| `assets/encyclopedia/*.png` | 百科与补给页共用的插图、图标和贴图 |
+| `assets/motion/banks/*.bin.js` | 动作图鉴的压缩动画数据（68 份） |
+| `assets/motion/stages/*.png` | 动作图鉴的角色与物品精灵图（68 套） |
+| `assets/buildings/*.building.js` | 建筑工作帧数据（24 份） |
+| `assets/theme.css`、`assets/theme.js` | 所有页面的亮/暗主题样式与切换逻辑 |
+| `data/supplies.json`、`data/supplies.csv` | 打印舱补给的原始数据与可下载表格 |
+
+素材统一收在 `assets/`，补给数据以 `data/` 为准。更新补给数据时，请将两份文件原样复制到仓库根目录，保持旧版 [JSON](supplies.json) 和 [CSV](supplies.csv) 下载链接可用。
 
 欢迎通过 [Pull Request](https://github.com/Pudding-0101/PuddingSlimes-Wiki/pulls) 提交勘误或改进。请注明适用的模组版本、条目链接和核对方式。修改页面时，请检查在线与离线打开、语言切换和旧链接。资源文件名区分大小写，改名时请同步更新引用。
 
@@ -40,6 +49,8 @@
 
 [Browse in English](https://pudding-0101.github.io/PuddingSlimes-Wiki/?lang=1) or open the [care package planner](https://pudding-0101.github.io/PuddingSlimes-Wiki/supplies.html?lang=1). This guide covers the published 0.7.0 Lab update, including Titanium Remnant. Story and unlock details may contain spoilers.
 
-For offline use, extract the entire ZIP and open index.html in a recent version of Chrome or Edge. Keep the files together. Use the language selector for Chinese, English or both. On the animation page, use Space to pause and the left and right keys to step through frames when focus is outside the controls.
+For offline use, extract the entire ZIP and open index.html in a recent version of Chrome or Edge. Keep `index.html`, `motion.html`, `supplies.html`, `assets/`, and `data/` together. Use the language selector for Chinese, English or both. The theme button in the top corner switches between light and dark; the first visit follows your system preference, and your choice is remembered in this browser. On the animation page, use Space to pause and the left and right keys to step through frames when focus is outside the controls.
 
-模组作者为布丁。感谢 nonentity303 在 [PR #1](https://github.com/Pudding-0101/PuddingSlimes-Wiki/pull/1) 中提供的离线缩略图、键盘操作和无障碍改进建议。
+The embedded gallery and the guide can switch themes together even when storage is disabled. Keep the root copies of `supplies.json` and `supplies.csv` identical to the files in `data/` for existing download links.
+
+模组作者为布丁。感谢 nonentity303 在 [PR #1](https://github.com/Pudding-0101/PuddingSlimes-Wiki/pull/1) 中提供的离线缩略图、键盘操作和无障碍改进建议，以及在 [PR #2](https://github.com/Pudding-0101/PuddingSlimes-Wiki/pull/2) 中整理资源目录并加入明暗主题。

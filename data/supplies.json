@@ -1,0 +1,763 @@
+{
+  "baseline": "0.7.0",
+  "scope": "Slime mod additions only",
+  "clock": "GameClock.GetCycle()",
+  "offers": [
+    {
+      "key": "BlueSlimeCrystal",
+      "name": [
+        "蓝史莱姆晶体",
+        "Blue Slime Crystal"
+      ],
+      "prefab": "PuddingBlueSlimeCrystal",
+      "status": "eggs",
+      "category": "egg",
+      "quantity": 3,
+      "quantityUnit": "egg",
+      "amount": [
+        "3 枚",
+        "3 eggs"
+      ],
+      "cycle": 10,
+      "gate": null,
+      "earlyStarts": [
+        "Blue",
+        "Dewdrop",
+        "DewdropClassic",
+        "TitaniumRemnant"
+      ],
+      "allStartsAt": 25,
+      "condition": [
+        "10–24 周期 · 砂岩、两种凝露星或富钛星残骸开局。25 周期起不限开局。",
+        "Cycles 10–24 · Sandstone, either Dewdrop start or Titanium Remnant. All starts from cycle 25."
+      ],
+      "use": [
+        "孵化后可喂米虱、毛刺浆果或泡泡莓。",
+        "Feed the hatchlings Meal Lice, Bristle Berries or Bubbleberries."
+      ],
+      "links": [
+        "BlueSlime",
+        "Bubbleberry"
+      ]
+    },
+    {
+      "key": "VerdantSlimeCrystal",
+      "name": [
+        "翠绿史莱姆晶体",
+        "Verdant Slime Crystal"
+      ],
+      "prefab": "PuddingVerdantSlimeCrystal",
+      "status": "eggs",
+      "category": "egg",
+      "quantity": 3,
+      "quantityUnit": "egg",
+      "amount": [
+        "3 枚",
+        "3 eggs"
+      ],
+      "cycle": 10,
+      "gate": null,
+      "earlyStarts": [
+        "Verdant",
+        "Dewdrop",
+        "DewdropClassic",
+        "TitaniumRemnant"
+      ],
+      "allStartsAt": 25,
+      "condition": [
+        "10–24 周期 · 森林、两种凝露星或富钛星残骸开局。25 周期起不限开局。",
+        "Cycles 10–24 · Forest, either Dewdrop start or Titanium Remnant. All starts from cycle 25."
+      ],
+      "use": [
+        "喜欢湿润的环境，种几株米虱木就有了口粮。",
+        "Keep the ranch damp and grow Mealwood nearby."
+      ],
+      "links": [
+        "VerdantSlime",
+        "Mealwood"
+      ]
+    },
+    {
+      "key": "MudSlimeCrystal",
+      "name": [
+        "淤泥史莱姆晶体",
+        "Mud Slime Crystal"
+      ],
+      "prefab": "PuddingMudSlimeCrystal",
+      "status": "eggs",
+      "category": "egg",
+      "quantity": 3,
+      "quantityUnit": "egg",
+      "amount": [
+        "3 枚",
+        "3 eggs"
+      ],
+      "cycle": 10,
+      "gate": null,
+      "earlyStarts": [
+        "Mud"
+      ],
+      "allStartsAt": 25,
+      "condition": [
+        "10–24 周期 · 沼泽开局。25 周期起不限开局。",
+        "Cycles 10–24 · Swamp. All starts from cycle 25."
+      ],
+      "use": [
+        "爱吃沼浆果冻，喜欢在清水里泡澡。",
+        "Offer Bog Jelly and a pool of fresh water."
+      ],
+      "links": [
+        "MudSlime",
+        "Water"
+      ]
+    },
+    {
+      "key": "FrostSlimeCrystal",
+      "name": [
+        "霜晶史莱姆晶体",
+        "Frost Slime Crystal"
+      ],
+      "prefab": "PuddingFrostSlimeCrystal",
+      "status": "eggs",
+      "category": "egg",
+      "quantity": 3,
+      "quantityUnit": "egg",
+      "amount": [
+        "3 枚",
+        "3 eggs"
+      ],
+      "cycle": 10,
+      "gate": null,
+      "earlyStarts": [
+        "Frost"
+      ],
+      "allStartsAt": 25,
+      "condition": [
+        "10–24 周期 · 冰洞开局。25 周期起不限开局。",
+        "Cycles 10–24 · Ice Caves. All starts from cycle 25."
+      ],
+      "use": [
+        "给它留一间凉快的牧场，备些刺壳果。",
+        "Keep the ranch cool and stock it with Pikeapples."
+      ],
+      "links": [
+        "FrostSlime",
+        "StickyTuber"
+      ]
+    },
+    {
+      "key": "AmberSlimeCrystal",
+      "name": [
+        "琥珀史莱姆晶体",
+        "Amber Slime Crystal"
+      ],
+      "prefab": "PuddingAmberSlimeCrystal",
+      "status": "eggs",
+      "category": "egg",
+      "quantity": 3,
+      "quantityUnit": "egg",
+      "amount": [
+        "3 枚",
+        "3 eggs"
+      ],
+      "cycle": 10,
+      "gate": null,
+      "earlyStarts": [
+        "Amber"
+      ],
+      "allStartsAt": 25,
+      "condition": [
+        "10–24 周期 · 花园开局。25 周期起不限开局。",
+        "Cycles 10–24 · Garden. All starts from cycle 25."
+      ],
+      "use": [
+        "可以喂汗甜玉米，也愿意吃糯泥薯。",
+        "Sticky Tubers are a good standby for an Amber Slime."
+      ],
+      "links": [
+        "AmberSlime",
+        "StickyTuber"
+      ]
+    },
+    {
+      "key": "TidalSlimeCrystal",
+      "name": [
+        "潮汐史莱姆晶体",
+        "Tidal Slime Crystal"
+      ],
+      "prefab": "PuddingTidalSlimeCrystal",
+      "status": "eggs",
+      "category": "egg",
+      "quantity": 3,
+      "quantityUnit": "egg",
+      "amount": [
+        "3 枚",
+        "3 eggs"
+      ],
+      "cycle": 10,
+      "gate": null,
+      "earlyStarts": [
+        "Tidal"
+      ],
+      "allStartsAt": 25,
+      "condition": [
+        "10–24 周期 · 海滩开局。25 周期起不限开局。",
+        "Cycles 10–24 · Beach. All starts from cycle 25."
+      ],
+      "use": [
+        "爱吃盐棒，泡澡也偏爱盐水。",
+        "It likes Salty Sticks and a salty bath."
+      ],
+      "links": [
+        "TidalSlime",
+        "StickyTuber"
+      ]
+    },
+    {
+      "key": "StickyTuber",
+      "name": [
+        "糯泥薯",
+        "Sticky Tuber"
+      ],
+      "prefab": "PuddingStickyTuber",
+      "status": "supplies",
+      "category": "food",
+      "quantity": 3,
+      "quantityUnit": "serving",
+      "amount": [
+        "3 份",
+        "3 servings"
+      ],
+      "cycle": 10,
+      "gate": null,
+      "earlyStarts": [],
+      "allStartsAt": 10,
+      "condition": [
+        "第 10 周期起",
+        "Cycle 10+"
+      ],
+      "use": [
+        "共 2,400 千卡，放多久都不会坏。复制人和六种初阶史莱姆都能吃。",
+        "2,400 kcal that never spoil. Share them with any of the six starter Slimes."
+      ],
+      "links": [
+        "StickyTuberPlant",
+        "BlueSlime"
+      ],
+      "totalKcal": 2400
+    },
+    {
+      "key": "SlimeGel",
+      "name": [
+        "史莱姆凝胶",
+        "Slime Gel"
+      ],
+      "prefab": "PuddingSlimeGel",
+      "status": "supplies",
+      "category": "mat",
+      "quantity": 40,
+      "quantityUnit": "kg",
+      "amount": [
+        "40 kg",
+        "40 kg"
+      ],
+      "cycle": 15,
+      "gate": null,
+      "earlyStarts": [],
+      "allStartsAt": 15,
+      "condition": [
+        "第 15 周期起",
+        "Cycle 15+"
+      ],
+      "use": [
+        "加 5 kg 清水可做一份史莱姆果冻，加 60 kg 清水则能调配 100 kg 稀释凝胶液。",
+        "Add 5 kg of water to make Slime Jelly, or 60 kg to prepare 100 kg of Diluted Gel."
+      ],
+      "links": [
+        "MicrobeMusher",
+        "SlimeJelly",
+        "BasicChemicalStation",
+        "DilutedGel"
+      ]
+    },
+    {
+      "key": "DewbellSeed",
+      "name": [
+        "垂露铃种子",
+        "Dewbell Seed"
+      ],
+      "prefab": "PuddingDewbellSeed",
+      "status": "supplies",
+      "category": "plant",
+      "quantity": 1,
+      "quantityUnit": "seed",
+      "amount": [
+        "1 粒",
+        "1 seed"
+      ],
+      "cycle": 15,
+      "gate": null,
+      "earlyStarts": [],
+      "allStartsAt": 15,
+      "condition": [
+        "第 15 周期起",
+        "Cycle 15+"
+      ],
+      "use": [
+        "种在牧场边。史莱姆走到 3 格内，花就开了。",
+        "Plant it beside the ranch. A Slime within three tiles makes it bloom."
+      ],
+      "links": [
+        "Dewbell",
+        "SlimeStatue"
+      ]
+    },
+    {
+      "key": "Bubbleberry",
+      "name": [
+        "泡泡莓",
+        "Bubbleberry"
+      ],
+      "prefab": "PuddingBubbleberry",
+      "status": "supplies",
+      "category": "food",
+      "quantity": 2,
+      "quantityUnit": "cluster",
+      "amount": [
+        "2 串",
+        "2 clusters"
+      ],
+      "cycle": 20,
+      "gate": null,
+      "earlyStarts": [],
+      "allStartsAt": 20,
+      "condition": [
+        "第 20 周期起",
+        "Cycle 20+"
+      ],
+      "use": [
+        "共 3,200 千卡。留一串喂蓝史莱姆，另一串可以做浆果果冻。",
+        "3,200 kcal. Give one cluster to a Blue Slime and save the other for Berry Jelly."
+      ],
+      "links": [
+        "BerryJelly",
+        "BlueSlime",
+        "BerryPulp"
+      ],
+      "totalKcal": 3200
+    },
+    {
+      "key": "GlowcapCrown",
+      "name": [
+        "荧光菇伞",
+        "Glowcap Crown"
+      ],
+      "prefab": "PuddingGlowcapCrown",
+      "status": "supplies",
+      "category": "food",
+      "quantity": 1,
+      "quantityUnit": "serving",
+      "amount": [
+        "1 份",
+        "1 serving"
+      ],
+      "cycle": 20,
+      "gate": null,
+      "earlyStarts": [],
+      "allStartsAt": 20,
+      "condition": [
+        "第 20 周期起",
+        "Cycle 20+"
+      ],
+      "use": [
+        "生吃有 2,400 千卡。加 1 kg 初级营养液，可在培养皿分离出 2 kg 活性酵母。",
+        "Eat it for 2,400 kcal or add 1 kg of Basic Nutrient Solution in a Culture Dish for 2 kg of Active Yeast."
+      ],
+      "links": [
+        "Dish",
+        "BasicNutrient",
+        "BrewersYeast"
+      ],
+      "totalKcal": 2400
+    },
+    {
+      "key": "glowcap_seed",
+      "name": [
+        "荧光菇孢子",
+        "Glowcap Spore"
+      ],
+      "prefab": "PuddingGlowcapSeed",
+      "status": "supplies",
+      "category": "plant",
+      "quantity": 1,
+      "quantityUnit": "spore",
+      "amount": [
+        "1 粒",
+        "1 spore"
+      ],
+      "cycle": 25,
+      "gate": null,
+      "earlyStarts": [],
+      "allStartsAt": 25,
+      "condition": [
+        "第 25 周期起",
+        "Cycle 25+"
+      ],
+      "use": [
+        "用菌泥施肥。等菌伞成熟，脚边就有了一盏小灯。",
+        "Fertilize with Slime. A mature Glowcap lights the ground around it."
+      ],
+      "links": [
+        "glowcap",
+        "GlowcapCrown"
+      ]
+    },
+    {
+      "key": "Coconut",
+      "name": [
+        "椰子",
+        "Coconut"
+      ],
+      "prefab": "PuddingCoconut",
+      "status": "supplies",
+      "category": "plant",
+      "quantity": 1,
+      "quantityUnit": "whole_coconut",
+      "amount": [
+        "1 颗",
+        "1 coconut"
+      ],
+      "cycle": 25,
+      "gate": null,
+      "earlyStarts": [],
+      "allStartsAt": 25,
+      "condition": [
+        "第 25 周期起",
+        "Cycle 25+"
+      ],
+      "use": [
+        "整颗重 4 kg。可以直接种下，也可以在厨房备料台开壳取肉。",
+        "One whole 4 kg Coconut. Plant it intact or crack it at a Kitchen Prep Table."
+      ],
+      "links": [
+        "CoconutTree",
+        "PrepTable",
+        "CoconutMeat"
+      ]
+    },
+    {
+      "key": "Gelstone",
+      "name": [
+        "凝胶岩",
+        "Gelstone"
+      ],
+      "prefab": "PuddingGelstone",
+      "status": "supplies",
+      "category": "mat",
+      "quantity": 200,
+      "quantityUnit": "kg",
+      "amount": [
+        "200 kg",
+        "200 kg"
+      ],
+      "cycle": 25,
+      "gate": "rock",
+      "earlyStarts": [],
+      "allStartsAt": 25,
+      "condition": [
+        "第 25 周期起 · 已发现凝胶岩",
+        "Cycle 25+ · Gelstone discovered"
+      ],
+      "use": [
+        "正好够做一座史莱姆雕像，让附近的垂露铃常开。",
+        "Enough for one Slime Sculpture to keep nearby Dewbells in bloom."
+      ],
+      "links": [
+        "SlimeStatue",
+        "Dewbell"
+      ]
+    },
+    {
+      "key": "BubbleberrySeed",
+      "name": [
+        "泡泡莓种子",
+        "Bubbleberry Seed"
+      ],
+      "prefab": "PuddingBubbleberryPlantSeed",
+      "status": "supplies",
+      "category": "plant",
+      "quantity": 1,
+      "quantityUnit": "seed",
+      "amount": [
+        "1 粒",
+        "1 seed"
+      ],
+      "cycle": 30,
+      "gate": null,
+      "earlyStarts": [],
+      "allStartsAt": 30,
+      "condition": [
+        "第 30 周期起",
+        "Cycle 30+"
+      ],
+      "use": [
+        "种在暗处，每周期浇 20 kg 初级营养液，每 3 周期收一串。",
+        "Grow in darkness with 20 kg of Basic Nutrient Solution per cycle. Harvest a cluster every 3 cycles."
+      ],
+      "links": [
+        "BubbleberryPlant",
+        "Bubbleberry"
+      ]
+    },
+    {
+      "key": "Flocculant",
+      "name": [
+        "絮凝剂",
+        "Flocculant"
+      ],
+      "prefab": "PuddingFlocculant",
+      "status": "supplies",
+      "category": "mat",
+      "quantity": 5,
+      "quantityUnit": "kg",
+      "amount": [
+        "5 kg",
+        "5 kg"
+      ],
+      "cycle": 30,
+      "gate": "chem",
+      "earlyStarts": [],
+      "allStartsAt": 30,
+      "condition": [
+        "第 30 周期起 · 已研究基础化学",
+        "Cycle 30+ · Basic Chemistry researched"
+      ],
+      "use": [
+        "够沉降桶加速处理 5 批稀释凝胶液，每批 100 kg。",
+        "Speed up five 100 kg batches of Diluted Gel in a Settling Tank."
+      ],
+      "links": [
+        "SettlingTank",
+        "DilutedGel",
+        "BasicNutrient"
+      ]
+    },
+    {
+      "key": "LemonTreeSeed",
+      "name": [
+        "柠檬籽",
+        "Lemon Seed"
+      ],
+      "prefab": "PuddingLemonTreeSeed",
+      "status": "supplies",
+      "category": "plant",
+      "quantity": 1,
+      "quantityUnit": "seed",
+      "amount": [
+        "1 粒",
+        "1 seed"
+      ],
+      "cycle": 35,
+      "gate": null,
+      "earlyStarts": [],
+      "allStartsAt": 35,
+      "condition": [
+        "第 35 周期起",
+        "Cycle 35+"
+      ],
+      "use": [
+        "给树冠留出 3×3 格，种植时还要准备硫。",
+        "Leave a 3×3 space for the canopy and keep Sulfur on hand."
+      ],
+      "links": [
+        "LemonTree",
+        "Lemon",
+        "LemonPulp"
+      ]
+    },
+    {
+      "key": "PlantFiber",
+      "name": [
+        "植物纤维",
+        "Plant Fiber"
+      ],
+      "prefab": "PuddingPlantFiber",
+      "status": "supplies",
+      "category": "mat",
+      "quantity": 10,
+      "quantityUnit": "kg",
+      "amount": [
+        "10 kg",
+        "10 kg"
+      ],
+      "cycle": 35,
+      "gate": "chem",
+      "earlyStarts": [],
+      "allStartsAt": 35,
+      "condition": [
+        "第 35 周期起 · 已研究基础化学",
+        "Cycle 35+ · Basic Chemistry researched"
+      ],
+      "use": [
+        "在工作台织成 1 张滤网，供沉降桶使用。",
+        "Weave one filter at the Crafting Station for the Settling Tank."
+      ],
+      "links": [
+        "CraftingTable",
+        "FiberFilter",
+        "SettlingTank"
+      ]
+    },
+    {
+      "key": "PuffpodSeed",
+      "name": [
+        "绒囊蒲种子",
+        "Puffpod Seed"
+      ],
+      "prefab": "PuddingPuffpodSeed",
+      "status": "supplies",
+      "category": "plant",
+      "quantity": 1,
+      "quantityUnit": "seed",
+      "amount": [
+        "1 粒",
+        "1 seed"
+      ],
+      "cycle": 40,
+      "gate": null,
+      "earlyStarts": [],
+      "allStartsAt": 40,
+      "condition": [
+        "第 40 周期起",
+        "Cycle 40+"
+      ],
+      "use": [
+        "每周期浇 40 kg 含硫海水，每 4 周期收获 40 kg 植物纤维。",
+        "Supply 40 kg of Sulfur Seawater per cycle for 40 kg of Plant Fiber every four cycles."
+      ],
+      "links": [
+        "Puffpod",
+        "PlantFiber"
+      ]
+    },
+    {
+      "key": "BrewersYeast",
+      "name": [
+        "活性酵母",
+        "Active Yeast"
+      ],
+      "prefab": "PuddingBrewersYeast",
+      "status": "supplies",
+      "category": "brew",
+      "quantity": 1,
+      "quantityUnit": "kg",
+      "amount": [
+        "1 kg",
+        "1 kg"
+      ],
+      "cycle": 40,
+      "gate": "brew",
+      "earlyStarts": [],
+      "allStartsAt": 40,
+      "condition": [
+        "第 40 周期起 · 已研究酿酒技术",
+        "Cycle 40+ · Brewing researched"
+      ],
+      "use": [
+        "每批按主料质量的 1% 接种。1 kg 酵母够酿两批 50 kg 主料，基础保鲜期为 12 周期。",
+        "Add yeast at 1% of the main ingredient’s mass. One kilogram covers two 50 kg batches and stays fresh for 12 cycles."
+      ],
+      "links": [
+        "WineKeg",
+        "WineBerry",
+        "Tavern"
+      ]
+    },
+    {
+      "key": "SlimeGummy",
+      "name": [
+        "史莱姆软糖",
+        "Slime Gummy"
+      ],
+      "prefab": "PuddingSlimeGummy",
+      "status": "supplies",
+      "category": "food",
+      "quantity": 2,
+      "quantityUnit": "serving",
+      "amount": [
+        "2 份",
+        "2 servings"
+      ],
+      "cycle": 45,
+      "gate": null,
+      "earlyStarts": [],
+      "allStartsAt": 45,
+      "condition": [
+        "第 45 周期起",
+        "Cycle 45+"
+      ],
+      "use": [
+        "共 3,200 千卡，基础保质期 30 周期。留给下一趟火箭上的复制人。",
+        "3,200 kcal with a 30-cycle shelf life. Save them for the next rocket crew."
+      ],
+      "links": [
+        "CookingStation",
+        "SlimeGel",
+        "Sucrose"
+      ],
+      "totalKcal": 3200
+    }
+  ],
+  "supplies": {
+    "source": "src/Slime/SlimeSupplyPackages.cs",
+    "maxAdditionalCandidatesPerDraw": 1,
+    "guaranteedSlot": false,
+    "gates": {
+      "chem": {
+        "type": "research",
+        "id": "PuddingBasicChemistry",
+        "article": "BasicChemistry"
+      },
+      "brew": {
+        "type": "research",
+        "id": "PuddingBrewing",
+        "article": "Brewing"
+      },
+      "rock": {
+        "type": "discovery",
+        "id": "PuddingGelstone",
+        "article": "Gelstone"
+      }
+    },
+    "implemented": true
+  },
+  "eggs": {
+    "source": "src/Slime/SlimeEggPackages.cs",
+    "requires": "Care packages enabled and egg prefab loaded",
+    "startWorldOverrides": {
+      "expansion1::worlds/PuddingDewdrop": "Dewdrop",
+      "expansion1::worlds/PuddingDewdropClassic": "DewdropClassic",
+      "expansion1::worlds/PuddingTitanRemnant": "TitaniumRemnant",
+      "expansion1::worlds/PuddingDewdropRefuge": "Dewdrop"
+    },
+    "startSubworlds": {
+      "subworlds/sandstone/SandstoneStart": "Blue",
+      "subworlds/sandstone/SandstoneStartCold": "Blue",
+      "subworlds/sandstone/SandstoneStartStrange": "Blue",
+      "expansion1::subworlds/sandstone/SandstoneStart": "Blue",
+      "subworlds/forest/ForestStart": "Verdant",
+      "subworlds/forest/ForestStartHot": "Verdant",
+      "expansion1::subworlds/forest/med_ForestStart": "Verdant",
+      "expansion1::subworlds/forest/med_ForestStartCold": "Verdant",
+      "expansion1::subworlds/swamp/SwampStart": "Mud",
+      "expansion1::subworlds/swamp/SwampStartDense": "Mud",
+      "dlc2::subworlds/icecaves/IceCavesStart": "Frost",
+      "dlc4::subworlds/garden/GardenStart": "Amber",
+      "dlc5::subworlds/beach/BeachStart": "Tidal"
+    },
+    "earlyCyclesInclusive": [
+      10,
+      24
+    ]
+  }
+}
