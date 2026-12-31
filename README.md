@@ -43,7 +43,14 @@
 
 欢迎通过 [Pull Request](https://github.com/Pudding-0101/PuddingSlimes-Wiki/pulls) 提交勘误或改进。请注明适用的模组版本、条目链接和核对方式。修改页面时，请检查在线与离线打开、语言切换和旧链接。资源文件名区分大小写，改名时请同步更新引用。
 
-本仓库未附独立的许可文件。若需在其他项目中使用文字、贴图或动画，请先向相应权利人确认授权。
+## 版权与许可
+
+© 2026 布丁及 PuddingSlimes 贡献者。
+
+- 网页结构、样式和程序逻辑采用 [MPL-2.0](LICENSE)。
+- [原创素材、百科内容和受保护的数据编排](LICENSE_ASSETS.md)采用 [CC BY-NC-SA 4.0](LICENSES/CC-BY-NC-SA-4.0.txt)。分享时须署名、标明修改，改编后分享须遵守相同方式共享条款。未经另行许可不得商用。
+
+`*.bin.js` 和 `*.building.js` 内的动画与工作帧数据按素材授权。单项事实、Klei 及其他第三方内容的处理见[许可范围与来源说明](NOTICE.md)。
 
 ## English
 
@@ -52,5 +59,9 @@
 For offline use, extract the entire ZIP and open index.html in a recent version of Chrome or Edge. Keep `index.html`, `motion.html`, `supplies.html`, `assets/`, and `data/` together. Use the language selector for Chinese, English or both. The theme button in the top corner switches between light and dark; the first visit follows your system preference, and your choice is remembered in this browser. On the animation page, use Space to pause and the left and right keys to step through frames when focus is outside the controls.
 
 The embedded gallery and the guide can switch themes together even when storage is disabled. Keep the root copies of `supplies.json` and `supplies.csv` identical to the files in `data/` for existing download links.
+
+### Licensing
+
+© 2026 Pudding and PuddingSlimes contributors. The site code is licensed under [MPL-2.0](LICENSE). [Original artwork, animations, text, translations and protected data selection or arrangement](LICENSE_ASSETS.md) are licensed under [CC BY-NC-SA 4.0](LICENSES/CC-BY-NC-SA-4.0.txt). This includes animation data packaged as JavaScript. See [NOTICE](NOTICE.md) for scope and third-party rights.
 
 模组作者为布丁。感谢 nonentity303 在 [PR #1](https://github.com/Pudding-0101/PuddingSlimes-Wiki/pull/1) 中提供的离线缩略图、键盘操作和无障碍改进建议，以及在 [PR #2](https://github.com/Pudding-0101/PuddingSlimes-Wiki/pull/2) 中整理资源目录并加入明暗主题。

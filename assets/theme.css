@@ -303,3 +303,35 @@ html[data-page="motion"] .theme-toggle:hover { background: #eef6f9; border-color
   html[data-theme="dark"] { color-scheme: light; }
   .theme-toggle { display: none !important; }
 }
+
+footer .wiki-license {
+  max-width: 68rem;
+  margin: 14px auto 0;
+  padding: 12px 0 0;
+  border-top: 1px solid #657f923d;
+  color: #455f73;
+  font-size: 13px;
+  line-height: 1.8;
+  text-align: center;
+  text-wrap: balance;
+}
+footer .wiki-license span { display: inline-block; }
+footer .wiki-license a {
+  color: #086579;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  white-space: nowrap;
+}
+html:lang(en) .wiki-license [lang="zh-CN"],
+html:not(:lang(en)) .wiki-license [lang="en"] { display: none; }
+html:has(#lang option[value="2"]:checked) .wiki-license [lang="en"] {
+  display: block;
+  margin-top: 8px;
+}
+@media screen {
+  html[data-theme="dark"] footer .wiki-license { color: #afc6d6; border-color: #a4cce33d; }
+  html[data-theme="dark"] footer .wiki-license a { color: #83dbe6; }
+}
+@media screen and (max-width: 1240px) {
+  html:not([data-page="motion"]) footer .wiki-license { padding-bottom: 56px; }
+}
