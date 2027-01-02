@@ -1,6 +1,6 @@
 # 史莱姆扩展包 · Slime Expansion Pack
 
-《缺氧》模组 0.8.5 网页百科，收录 361 个条目。新内容包括泡泡史莱姆的培育与飞行、藻类光合反应器、生物电池充放电和仿生史莱姆任务。正文可切换中文、英文或中英对照。部分条目包含剧情线索。
+《缺氧》模组 0.8.7 网页百科，收录 361 个条目。新内容包括储酒桶的自动出酒与连续陈化、培养皿的养殖工作优先级、闪电史莱姆放电和皇室重逢演示。正文可切换中文、英文或中英对照。部分条目包含剧情线索。
 
 [打开百科](https://pudding-0101.github.io/PuddingSlimes-Wiki/) · [备用入口](https://pudding-slimes-codex.coymimosa8.chatgpt.site/) · [Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3860300081)
 
@@ -15,15 +15,15 @@
 - [富钛星残骸](https://pudding-0101.github.io/PuddingSlimes-Wiki/#TitaniumRemnant) 收录实验室救援、两张蓝图及前往凝露星碎片和霜脊星的路线。
 - [打印舱补给](https://pudding-0101.github.io/PuddingSlimes-Wiki/supplies.html) 可以按开局、周期和研究进度筛选。符合条件的物品仍需抽中。
 - [酒单与报价](https://pudding-0101.github.io/PuddingSlimes-Wiki/#winehub)、[无限贸易站](https://pudding-0101.github.io/PuddingSlimes-Wiki/#TradeStation)和[相变速查](https://pudding-0101.github.io/PuddingSlimes-Wiki/#phases)可直接跳转到相关物品、工艺和设备。
-- [动作图鉴](https://pudding-0101.github.io/PuddingSlimes-Wiki/#motion)收录 79 套角色、晶体和物品动画。建筑条目另有工作帧预览。
+- [动作图鉴](https://pudding-0101.github.io/PuddingSlimes-Wiki/#motion)收录 79 套角色、晶体和物品动画，另有皇室重逢双人演示。建筑条目另有工作帧预览。
 
 ## 浏览与分享
 
-用条目名称或配方原料搜索，打开条目后复制地址栏链接即可分享。页面按 **0.8.5** 整理，后续版本的内容可能尚未收录。
+用条目名称或配方原料搜索，打开条目后复制地址栏链接即可分享。页面按 **0.8.7** 整理，后续版本的内容可能尚未收录。
 
 右上角可切换亮色与暗色主题。首次打开时跟随系统设置，浏览器允许时会记住你的选择。即使浏览器禁用本地存储，百科与内嵌动作图鉴也会在当前页面内同步切换。
 
-[单独打开动作图鉴](https://pudding-0101.github.io/PuddingSlimes-Wiki/motion.html) 后，可在史莱姆与物品之间切换。选择角色后，可按其生长阶段查看成体、幼崽、蛋或晶体动作，调整播放速度或转身。按钮、滑块和下拉列表获得焦点时，保留各自的键盘操作。动作仅供预览，寻路和交互以游戏内表现为准。
+[单独打开动作图鉴](https://pudding-0101.github.io/PuddingSlimes-Wiki/motion.html) 后，可在史莱姆与物品之间切换。选择角色后，可按其生长阶段查看成体、幼崽、蛋或晶体动作，调整播放速度或转身。按钮、滑块和下拉列表获得焦点时，保留各自的键盘操作。快捷栏只列出当前品种和阶段适用的动作，完整片段可在下拉列表中查看。动作仅供预览，寻路和交互以游戏内表现为准。
 
 ## 离线查阅
 
@@ -37,10 +37,11 @@
 | --- | --- |
 | `index.html` | 百科正文、分类、搜索与语言切换 |
 | `motion.html` | 动作图鉴与逐帧预览 |
+| `lightning.html` | 成年闪电史莱姆的引雷针放电演示，离线使用时保留在动作图鉴同一目录 |
 | `supplies.html` | 打印舱补给筛选 |
 | `assets/encyclopedia/*.png` | 百科与补给页共用的插图、图标和贴图 |
-| `assets/motion/banks/*.bin.js` | 动作图鉴的压缩动画数据（79 份） |
-| `assets/motion/stages/*.png` | 动作图鉴的角色与物品精灵图（79 套） |
+| `assets/motion/banks/*.bin.js` | 动作图鉴的压缩动画数据（79 份独立动画及 1 份皇室双人动画） |
+| `assets/motion/stages/*.png` | 动作图鉴的角色与物品精灵图（含皇室双人动画共 80 套） |
 | `assets/buildings/*.building.js` | 建筑工作帧数据（25 份） |
 | `assets/theme.css`、`assets/theme.js` | 所有页面的亮/暗主题样式与切换逻辑 |
 | `data/supplies.json`、`data/supplies.csv` | 打印舱补给的原始数据与可下载表格 |
@@ -60,9 +61,9 @@
 
 ## English
 
-[Browse in English](https://pudding-0101.github.io/PuddingSlimes-Wiki/?lang=1) or open the [care package planner](https://pudding-0101.github.io/PuddingSlimes-Wiki/supplies.html?lang=1). This guide covers the published 0.8.5 update, including Titanium Remnant. Story and unlock details may contain spoilers.
+[Browse in English](https://pudding-0101.github.io/PuddingSlimes-Wiki/?lang=1) or open the [care package planner](https://pudding-0101.github.io/PuddingSlimes-Wiki/supplies.html?lang=1). The 0.8.7 guide covers continuous wine aging and Culture Dish priorities. The animation gallery includes lightning discharge and the royal reunion. Story and unlock details may contain spoilers.
 
-For offline use, extract the entire ZIP and open index.html in a recent version of Chrome or Edge. Keep `index.html`, `motion.html`, `supplies.html`, `assets/`, and `data/` together. Use the language selector for Chinese, English or both. The theme button in the top corner switches between light and dark; the first visit follows your system preference, and your choice is remembered in this browser. On the animation page, use Space to pause and the left and right keys to step through frames when focus is outside the controls.
+For offline use, extract the entire ZIP and open index.html in a recent version of Chrome or Edge. Keep `index.html`, `motion.html`, `lightning.html`, `supplies.html`, `assets/`, and `data/` together. Use the language selector for Chinese, English or both. The theme button in the top corner switches between light and dark; the first visit follows your system preference, and your choice is remembered in this browser. On the animation page, use Space to pause and the left and right keys to step through frames when focus is outside the controls.
 
 The embedded gallery and the guide can switch themes together even when storage is disabled. Keep the root copies of `supplies.json` and `supplies.csv` identical to the files in `data/` for existing download links.
 

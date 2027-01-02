@@ -4,7 +4,7 @@
 
 ## 网页代码 · MPL-2.0
 
-[Mozilla Public License 2.0](LICENSE) 适用于 `index.html`、`motion.html`、`supplies.html` 中的页面结构、样式、交互与渲染代码，以及 `assets/theme.css` 和 `assets/theme.js`。网页源代码可从 [Wiki 仓库](https://github.com/Pudding-0101/PuddingSlimes-Wiki) 获取。
+[Mozilla Public License 2.0](LICENSE) 适用于 `index.html`、`motion.html`、`lightning.html`、`supplies.html` 中的页面结构、样式、交互与渲染代码，以及 `assets/theme.css` 和 `assets/theme.js`。网页源代码可从 [Wiki 仓库](https://github.com/Pudding-0101/PuddingSlimes-Wiki) 获取。
 
 > This Source Code Form is subject to the terms of the Mozilla Public
 > License, v. 2.0. If a copy of the MPL was not distributed with this
