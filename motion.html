@@ -30,7 +30,7 @@ footer{padding:16px 0 24px;color:#596e84;font-size:13px;line-height:1.7}
 </style>
 <link rel="stylesheet" href="assets/theme.css">
 <main>
-<header><div class="heading"><h1>史莱姆动作图鉴</h1><small><a href="index.html" target="_top">← 返回百科</a><br>0.8.7 · 动作库<br>26 个角色 · 79 套独立动画 · 1 套双人动画</small></div><div class="head-actions"><button class="theme-toggle" type="button" data-theme-toggle aria-label="切换主题"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">暗色</span></button></div></header>
+<header><div class="heading"><h1>史莱姆动作图鉴</h1><small><a href="index.html" target="_top">← 返回百科</a><br>0.8.7 · 动作库<br>26 个角色 · 79 套独立动画 · 1 套双人动画</small></div><div class="head-actions"><select id="lang" aria-label="语言 / Language"><option value="0">中文</option><option value="1">English</option></select><button class="theme-toggle" type="button" data-theme-toggle aria-label="切换主题"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">暗色</span></button></div></header>
 <div id="layout">
 <aside>
  <div id="filters" class="row"><button aria-pressed="true">史莱姆</button><button>物品</button></div>
@@ -203,6 +203,12 @@ function drawBirth(draw,c,crystal,baby,t,x,y,scale,flip){
  else show(baby,'idle_loop',Math.max(0,u-birth));
 }
 function groundOffset(key){return key==='gel'||key==='core'?50:60}
+// 语言解析与 index.html 一致：?lang= 参数 → 上次选择 → 浏览器语言（非中文默认英文）。
+const WIKI_LANG=(()=>{const q=new URLSearchParams(location.search).get('lang');if(q==='0'||q==='1')return q;try{const v=localStorage.getItem('pudding-slimes-lang');if(v==='0'||v==='1')return v}catch(e){}try{const langs=navigator.languages||[navigator.language||'zh-CN'];for(const code of langs){if(/^zh\b|^zh-|^zh_/i.test(code))return '0';if(/^en\b/i.test(code))return '1'}}catch(e){}return '0'})();
+const EN=WIKI_LANG==='1';
+const MOTION_EN={};
+const L=zh=>EN&&MOTION_EN[zh]||zh;
+Object.assign(MOTION_EN,{'物品':'Items','跳梯上行':'Climb up','分裂准备':'Splitting','食用 TNT':'Eat TNT','钨钢合金':'Tungsten Steel','淤泥':'Mud','操作与制作微肥':'Operate and make fertilizer','帧位置':'Frame','气鼓鼓':'Grumpy','苦力怕':'Creeper','流萤':'Firefly','一阶':'Stage 1','套独立动画':' solo animations · ','潮汐':'Tidal','充电转休眠':'Charge to sleep','二阶':'Stage 2','闪电核心':'Lightning Core','孵化器内':'In the incubator','通话':'Phone call','卸货':'Put down','个角色':' critters · ','下一帧':'Next frame','缤纷果冻':'Rainbow Jelly','搬运全过程':'Full carry','晶体':'Crystal','饥饿':'Hungry','充电':'Charging','皇家仿生':'Royal Bionic','梳理循环':'Grooming','蛋':'Egg','普通晶体':'Plain crystal','吹泡泡':'Blow bubbles','接线吸电':'Plug into power','施肥与作物照料':'Fertilize and tend','睡眠':'Sleep','炼钢循环':'Smelting','排出树液':'Exude sap','建造':'Build','呼叫皇后':'Call the queen','呼叫':'Call','雀跃':'Excited','萤石粉':'Fluorite Powder','星辉冥想':'Starlight meditation','开始充电':'Start charging','休眠转充电':'Sleep to charge','绒苔':'Mossy','琥珀':'Amber','脂晶':'Resin','史莱姆果冻':'Slime Jelly','排泄':'Poop','产晶体':'Lay crystal','成体':'Adult','动物公寓':'Critter apartment','落地收光':'Land and glow','动作库':'Animation library','套双人动画':' duet animation','圣诞猫猫':'Jinglepaws','种植':'Plant','开心':'Happy','张望':'Peek','操作、烹饪、研究与驾驶':'Operate, cook, research and pilot','泡泡浴':'Bubble bath','塌陷':'Collapse','受困':'Trapped','拥抱收尾':'Hug wind-down','排树脂':'Exude resin','给引雷针充能':'Charge the rod','操作与烹饪':'Operate and cook','近身重逢':'Reunion up close','史莱姆':'Slimes','分裂完成':'Split complete','入睡与醒来':'Sleep and wake','修剪':'Shear','饮用循环':'Drinking','漂浮':'Float','修剪站':'Shearing station','唤醒':'Wake up','炼钢全过程':'Full smelting','初级仿生':'Bionic Mk I','中级仿生':'Bionic Mk II','闪电苦力怕':'Charged Creeper','飞行':'Fly','开心与快乐爆发':'Happy with joy burst','落地':'Land','环顾':'Look around','浆果果冻':'Berry Jelly','下落':'Fall','炽钢':'Blazing Steel','降落':'Land','蓝':'Blue','转身':'Flip','游泳':'Swim','捆绑':'Trussed','进食':'Eat','搬运':'Carry','孵化器':'Incubator','待机':'Idle','生长阶段':'Growth stage','沮丧':'Sad','行走':'Walk','泡泡飞行':'Bubble flight','吸水':'Drink water','圣诞帽':'Santa Hat','速度':'Speed','赠礼':'Give gift','接线睡眠':'Wired sleep','尘封化石蛋':'Dusty Fossil Egg','史莱姆动作图鉴':'Slime Animation Gallery','破壳全过程':'Full hatching','吸光收尾':'Absorb wind-down','闪电':'Lightning','排队等候':'Wait in queue','读取随百科附带的 KAnim 数据。空格切换播放，方向键逐帧查看。快捷栏按品种与成长阶段筛选，原始片段保留在动作列表。':'Reads KAnim data bundled with the wiki. Space toggles playback and arrow keys step frames. Quick actions filter by species and growth stage; raw clips stay in the clip list.','跨越空隙':'Cross gap','捕获':'Capture','起飞':'Take off','伽马':'Gamma','四阶':'Stage 4','满-生物电池':'Charged Bio Battery','吸取':'Pick up','帧':' frames','梳理站':'Grooming station','静置':'Resting','绊倒':'Trip','吸食液体':'Siphon liquid','返回百科':'Back to the wiki','星光迸发':'Starlight burst','公寓休息':'Rest in apartment','动作列表':'Clip list','孵化前':'Before hatching','召唤流星':'Summon meteor','三阶':'Stage 3','剪后':'Sheared','史莱姆动作预览':'Slime animation preview','跳梯下行':'Climb down','上一帧':'Previous frame','孵化器互动':'Incubator interaction','吸光补能':'Absorb light','解除捆绑':'Untie','直饮器':'Water cooler','高级仿生':'Bionic Mk III','通话成功':'Call connected','夜间冥想':'Night meditation','刚剪完':'Freshly sheared','踩踏发电':'Pedal power','升温':'Heating up','请确认已完整解压或刷新重试。':'Make sure the archive is fully extracted, then reload.','入定':'Meditate','星辉':'Starlight','积极':'Happy','绒苔生长':'Moss growth','实物':'Object','建造与烹饪':'Build and cook','等待捕获':'Await capture','收割':'Harvest','翠绿':'Verdant','排气收尾':'Venting','拥抱':'Hug','休眠':'Dormant','挖掘':'Dig','产蛋':'Lay egg','结束充电':'Finish charging','跳起':'Jump up','迎光':'Face the light','核心':'Core','幼体':'Hatchling','呼叫成体':'Call an adult','坠落':'Fall','霜晶':'Frost','切换主题':'Toggle theme','长满':'Full coat','破壳':'Hatching','史莱姆软糖':'Slime Gummy','布丁':'Pudding','公主':'Princess','长大':'Grow up','充电全过程':'Full charging','光滑':'Smooth','跳跃':'Jump','喜爱食物':'Favorite food','进入休眠':'Enter sleep','空-生物电池':'Empty Bio Battery','狭窄处饮用':'Drink in a tight spot','寿终分裂':'Final split','母女重逢':'Royal reunion','暂停':'Pause','实验体':'Experiment','捕获与释放':'Capture and release','原地弹跳':'Bounce','星际通话':'Interstellar call','公寓':'Apartment','泡泡':'Bubble','设施为定位示意，画面按动作自动取景。游戏中的寻路、音效、碰撞与产物由模组控制。':'Facilities are position guides only; the camera follows each animation. Pathing, sounds, collisions and products in game are controlled by the mod.','引雷针放电':'Rod discharge','星辉全过程':'Starlight ritual','泡澡':'Bathing','日照蓄能':'Solar charge','史莱姆凝胶':'Slime Gel','图标':'Icon','皇后':'Queen','眨眼':'Blink','吸食与吞咽':'Siphon and swallow','播放':'Play','泡沫凝胶':'Foam Gel','排队':'Queue','吸入':'Inhale'});
 const {assets,records}={"assets":{"pudding_blue_slime":[2373,"pudding_blue_slime.bin","assets/motion/stages/pudding_blue_slime.png"],"pudding_blue_slime_baby":[2378,"pudding_blue_slime_baby.bin","assets/motion/stages/pudding_blue_slime_baby.png"],"pudding_blue_slime_crystal":[1015,"pudding_blue_slime_crystal.bin","assets/motion/stages/pudding_blue_slime_crystal.png"],"pudding_verdant_slime":[2452,"pudding_verdant_slime.bin","assets/motion/stages/pudding_verdant_slime.png"],"pudding_verdant_slime_baby":[2457,"pudding_verdant_slime_baby.bin","assets/motion/stages/pudding_verdant_slime_baby.png"],"pudding_verdant_slime_crystal":[1018,"pudding_verdant_slime_crystal.bin","assets/motion/stages/pudding_verdant_slime_crystal.png"],"pudding_tidal_slime":[2451,"pudding_tidal_slime.bin","assets/motion/stages/pudding_tidal_slime.png"],"pudding_tidal_slime_baby":[2456,"pudding_tidal_slime_baby.bin","assets/motion/stages/pudding_tidal_slime_baby.png"],"pudding_tidal_slime_crystal":[1016,"pudding_tidal_slime_crystal.bin","assets/motion/stages/pudding_tidal_slime_crystal.png"],"pudding_amber_slime":[2374,"pudding_amber_slime.bin","assets/motion/stages/pudding_amber_slime.png"],"pudding_amber_slime_baby":[2379,"pudding_amber_slime_baby.bin","assets/motion/stages/pudding_amber_slime_baby.png"],"pudding_amber_slime_crystal":[1016,"pudding_amber_slime_crystal.bin","assets/motion/stages/pudding_amber_slime_crystal.png"],"pudding_frost_slime":[2449,"pudding_frost_slime.bin","assets/motion/stages/pudding_frost_slime.png"],"pudding_frost_slime_baby":[2454,"pudding_frost_slime_baby.bin","assets/motion/stages/pudding_frost_slime_baby.png"],"pudding_frost_slime_crystal":[1016,"pudding_frost_slime_crystal.bin","assets/motion/stages/pudding_frost_slime_crystal.png"],"pudding_mud_slime":[2372,"pudding_mud_slime.bin","assets/motion/stages/pudding_mud_slime.png"],"pudding_mud_slime_baby":[2377,"pudding_mud_slime_baby.bin","assets/motion/stages/pudding_mud_slime_baby.png"],"pudding_mud_slime_crystal":[1014,"pudding_mud_slime_crystal.bin","assets/motion/stages/pudding_mud_slime_crystal.png"],"pudding_smooth_slime":[2375,"pudding_smooth_slime.bin","assets/motion/stages/pudding_smooth_slime.png"],"pudding_smooth_slime_baby":[2380,"pudding_smooth_slime_baby.bin","assets/motion/stages/pudding_smooth_slime_baby.png"],"pudding_smooth_slime_crystal":[1017,"pudding_smooth_slime_crystal.bin","assets/motion/stages/pudding_smooth_slime_crystal.png"],"pudding_firefly_slime":[2616,"pudding_firefly_slime.bin","assets/motion/stages/pudding_firefly_slime.png"],"pudding_firefly_slime_baby":[2621,"pudding_firefly_slime_baby.bin","assets/motion/stages/pudding_firefly_slime_baby.png"],"pudding_firefly_slime_crystal":[1018,"pudding_firefly_slime_crystal.bin","assets/motion/stages/pudding_firefly_slime_crystal.png"],"pudding_mossy_slime":[3146,"pudding_mossy_slime.bin","assets/motion/stages/pudding_mossy_slime.png"],"pudding_mossy_slime_baby":[3151,"pudding_mossy_slime_baby.bin","assets/motion/stages/pudding_mossy_slime_baby.png"],"pudding_mossy_slime_crystal":[1016,"pudding_mossy_slime_crystal.bin","assets/motion/stages/pudding_mossy_slime_crystal.png"],"pudding_blazingsteel_slime":[2693,"pudding_blazingsteel_slime.bin","assets/motion/stages/pudding_blazingsteel_slime.png"],"pudding_blazingsteel_slime_baby":[2698,"pudding_blazingsteel_slime_baby.bin","assets/motion/stages/pudding_blazingsteel_slime_baby.png"],"pudding_blazingsteel_slime_crystal":[1023,"pudding_blazingsteel_slime_crystal.bin","assets/motion/stages/pudding_blazingsteel_slime_crystal.png"],"pudding_gamma_slime":[2622,"pudding_gamma_slime.bin","assets/motion/stages/pudding_gamma_slime.png"],"pudding_gamma_slime_baby":[2627,"pudding_gamma_slime_baby.bin","assets/motion/stages/pudding_gamma_slime_baby.png"],"pudding_gamma_slime_crystal":[1016,"pudding_gamma_slime_crystal.bin","assets/motion/stages/pudding_gamma_slime_crystal.png"],"pudding_resin_slime":[2850,"pudding_resin_slime.bin","assets/motion/stages/pudding_resin_slime.png"],"pudding_resin_slime_baby":[2855,"pudding_resin_slime_baby.bin","assets/motion/stages/pudding_resin_slime_baby.png"],"pudding_resin_slime_crystal":[1016,"pudding_resin_slime_crystal.bin","assets/motion/stages/pudding_resin_slime_crystal.png"],"pudding_starlight_slime":[2831,"pudding_starlight_slime.bin","assets/motion/stages/pudding_starlight_slime.png"],"pudding_starlight_slime_baby":[2836,"pudding_starlight_slime_baby.bin","assets/motion/stages/pudding_starlight_slime_baby.png"],"pudding_starlight_slime_crystal":[1020,"pudding_starlight_slime_crystal.bin","assets/motion/stages/pudding_starlight_slime_crystal.png"],"pudding_experiment_slime":[2684,"pudding_experiment_slime.bin","assets/motion/stages/pudding_experiment_slime.png"],"pudding_experiment_slime_baby":[2689,"pudding_experiment_slime_baby.bin","assets/motion/stages/pudding_experiment_slime_baby.png"],"pudding_experiment_slime_crystal":[1021,"pudding_experiment_slime_crystal.bin","assets/motion/stages/pudding_experiment_slime_crystal.png"],"pudding_princess_slime":[2533,"pudding_princess_slime.bin","assets/motion/stages/pudding_princess_slime.png"],"pudding_queen_slime":[2812,"pudding_queen_slime.bin","assets/motion/stages/pudding_queen_slime.png"],"pudding_pudding_slime":[2453,"pudding_pudding_slime.bin","assets/motion/stages/pudding_pudding_slime.png"],"pudding_pudding_slime_baby":[2458,"pudding_pudding_slime_baby.bin","assets/motion/stages/pudding_pudding_slime_baby.png"],"pudding_pudding_slime_crystal":[1018,"pudding_pudding_slime_crystal.bin","assets/motion/stages/pudding_pudding_slime_crystal.png"],"pudding_item_gel":[197,"pudding_item_gel.bin","assets/motion/stages/pudding_item_gel.png"],"pudding_item_core":[193,"pudding_item_core.bin","assets/motion/stages/pudding_item_core.png"],"pudding_item_jelly":[194,"pudding_item_jelly.bin","assets/motion/stages/pudding_item_jelly.png"],"pudding_item_berry":[194,"pudding_item_berry.bin","assets/motion/stages/pudding_item_berry.png"],"pudding_item_gummy":[194,"pudding_item_gummy.bin","assets/motion/stages/pudding_item_gummy.png"],"pudding_item_rainbow":[196,"pudding_item_rainbow.bin","assets/motion/stages/pudding_item_rainbow.png"],"pudding_lightning_slime":[3213,"pudding_lightning_slime.bin","assets/motion/stages/pudding_lightning_slime.png"],"pudding_lightning_slime_baby":[3218,"pudding_lightning_slime_baby.bin","assets/motion/stages/pudding_lightning_slime_baby.png"],"pudding_lightning_slime_crystal":[1020,"pudding_lightning_slime_crystal.bin","assets/motion/stages/pudding_lightning_slime_crystal.png"],"pudding_cat_slime":[2752,"pudding_cat_slime.bin","assets/motion/stages/pudding_cat_slime.png"],"pudding_bionic_slime_1":[2340,"pudding_bionic_slime_1.bin","assets/motion/stages/pudding_bionic_slime_1.png"],"pudding_bionic_slime_2":[2340,"pudding_bionic_slime_2.bin","assets/motion/stages/pudding_bionic_slime_2.png"],"pudding_bionic_slime_3":[2498,"pudding_bionic_slime_3.bin","assets/motion/stages/pudding_bionic_slime_3.png"],"pudding_cat_slime_baby":[2669,"pudding_cat_slime_baby.bin","assets/motion/stages/pudding_cat_slime_baby.png"],"pudding_cat_slime_crystal":[1014,"pudding_cat_slime_crystal.bin","assets/motion/stages/pudding_cat_slime_crystal.png"],"pudding_item_bio_battery":[200,"pudding_item_bio_battery.bin","assets/motion/stages/pudding_item_bio_battery.png"],"pudding_item_fossil_egg":[199,"pudding_item_fossil_egg.bin","assets/motion/stages/pudding_item_fossil_egg.png"],"pudding_item_lightning_core":[203,"pudding_item_lightning_core.bin","assets/motion/stages/pudding_item_lightning_core.png"],"pudding_item_fluoritepowder":[203,"pudding_item_fluoritepowder.bin","assets/motion/stages/pudding_item_fluoritepowder.png"],"pudding_item_santahat":[197,"pudding_item_santahat.bin","assets/motion/stages/pudding_item_santahat.png"],"pudding_item_tungstensteel":[202,"pudding_item_tungstensteel.bin","assets/motion/stages/pudding_item_tungstensteel.png"],"pudding_bubble_slime":[2616,"pudding_bubble_slime.bin","assets/motion/stages/pudding_bubble_slime.png"],"pudding_bubble_slime_baby":[2540,"pudding_bubble_slime_baby.bin","assets/motion/stages/pudding_bubble_slime_baby.png"],"pudding_bubble_slime_crystal":[1017,"pudding_bubble_slime_crystal.bin","assets/motion/stages/pudding_bubble_slime_crystal.png"],"pudding_item_foamgel":[350,"pudding_item_foamgel.bin","assets/motion/stages/pudding_item_foamgel.png"],"pudding_item_empty_bio_battery":[206,"pudding_item_empty_bio_battery.bin","assets/motion/stages/pudding_item_empty_bio_battery.png"],"pudding_pop_slime":[4586,"pudding_pop_slime.bin","assets/motion/stages/pudding_pop_slime.png"],"pudding_pop_slime_baby":[4591,"pudding_pop_slime_baby.bin","assets/motion/stages/pudding_pop_slime_baby.png"],"pudding_pop_slime_crystal":[332,"pudding_pop_slime_crystal.bin","assets/motion/stages/pudding_pop_slime_crystal.png"],"pudding_pop_charged_slime":[7470,"pudding_pop_charged_slime.bin","assets/motion/stages/pudding_pop_charged_slime.png"],"pudding_pop_charged_slime_baby":[7475,"pudding_pop_charged_slime_baby.bin","assets/motion/stages/pudding_pop_charged_slime_baby.png"],"pudding_bionic_slime_4":[2498,"pudding_bionic_slime_4.bin","assets/motion/stages/pudding_bionic_slime_4.png"]},"records":[["pudding_blue_slime","蓝"],["pudding_verdant_slime","翠绿"],["pudding_tidal_slime","潮汐"],["pudding_amber_slime","琥珀"],["pudding_frost_slime","霜晶"],["pudding_mud_slime","淤泥"],["pudding_smooth_slime","光滑"],["pudding_firefly_slime","流萤"],["pudding_mossy_slime","绒苔"],["pudding_blazingsteel_slime","炽钢"],["pudding_gamma_slime","伽马"],["pudding_resin_slime","脂晶"],["pudding_starlight_slime","星辉"],["pudding_experiment_slime","实验体"],["pudding_princess_slime","公主"],["pudding_queen_slime","皇后"],["pudding_pudding_slime","布丁"],["pudding_item_gel","史莱姆凝胶"],["pudding_item_core","核心"],["pudding_item_jelly","史莱姆果冻"],["pudding_item_berry","浆果果冻"],["pudding_item_gummy","史莱姆软糖"],["pudding_item_rainbow","缤纷果冻"],["pudding_lightning_slime","闪电"],["pudding_cat_slime","圣诞猫猫"],["pudding_bionic_slime_1","初级仿生"],["pudding_bionic_slime_2","中级仿生"],["pudding_bionic_slime_3","高级仿生"],["pudding_item_bio_battery","满-生物电池"],["pudding_item_fossil_egg","尘封化石蛋"],["pudding_item_lightning_core","闪电核心"],["pudding_item_fluoritepowder","萤石粉"],["pudding_item_santahat","圣诞帽"],["pudding_item_tungstensteel","钨钢合金"],["pudding_bubble_slime","泡泡"],["pudding_item_foamgel","泡沫凝胶"],["pudding_item_empty_bio_battery","空-生物电池"],["pudding_pop_slime","苦力怕"],["pudding_pop_charged_slime","闪电苦力怕"],["pudding_bionic_slime_4","皇家仿生"]]};
 const $=id=>document.getElementById(id);
 const ctx=$('cv').getContext('2d'),cache=new Map();
@@ -239,15 +245,31 @@ async function openAsset(id){
  cache.set(id,bank);return bank
 }
 let group=0,index=0,phase='',flip=true,clip='walk_loop',actor,egg,pos=0,playing=true,speed=1,last,frame=-1,serial=0;
-const sets={inhale:'吸食液体',sleep:'入睡与醒来',drink:'直饮器',cc_working:'公寓',grooming:'梳理站',shearing:'修剪站',eat:'进食',hug:'拥抱',call:'呼叫',queue:'排队'};
+const sets={};{const raw={inhale:'吸食液体',sleep:'入睡与醒来',drink:'直饮器',cc_working:'公寓',grooming:'梳理站',shearing:'修剪站',eat:'进食',hug:'拥抱',call:'呼叫',queue:'排队'};for(const [k,v] of Object.entries(raw))sets[k]=L(v)}
 let hatchling;
-const actions={bubble_lift:'起飞',bubble_fly:'飞行',bubble_land:'降落',bubble_play:'吹泡泡',bubble_bath:'泡澡',power_sleep_loop:'接线睡眠',button_loop:'踩踏发电',grumpy_loop:'气鼓鼓',
+const actions={};{const raw={bubble_lift:'起飞',bubble_fly:'飞行',bubble_land:'降落',bubble_play:'吹泡泡',bubble_bath:'泡澡',power_sleep_loop:'接线睡眠',button_loop:'踩踏发电',grumpy_loop:'气鼓鼓',
  starlight_full:'星辉全过程',solar_pre:'迎光',solar_loop:'吸光补能',solar_pst:'吸光收尾',astral_pre:'入定',astral_loop:'星辉冥想',astral_call:'召唤流星',astral_release:'星光迸发',astral_pst:'落地收光',
  react_pos:'积极',react_neg:'沮丧',react_hungry:'饥饿',incubator_variant:'孵化器',trip:'绊倒',
  smelt_full:'炼钢全过程',smelt_pre:'升温',smelt_loop:'炼钢循环',smelt_pst:'排气收尾',shear:'修剪',sheared_loop:'剪后',suction_loop:'吸入',resin:'排树脂',reunion:'母女重逢',phone_loop:'通话',
- idle_loop:'待机',walk_loop:'行走',jump:'跳跃',look_around:'环顾',eat_loop:'进食',drink_loop:'饮用循环',poop:'排泄',lay_egg_pre:'产晶体',hatching_pre:'孵化前',hatching_pst:'破壳',growup:'长大',hug:'拥抱',gift:'赠礼',excited_loop:'雀跃',trussed:'捆绑',grooming_loop:'梳理循环',cc_working:'公寓休息',sleep_loop:'睡眠',float_loop:'漂浮',swim_loop:'游泳',split_loop:'分裂准备',split_pst:'分裂完成',death:'塌陷',ui:'图标',object:'实物'
-};
-const robotLabels={"blink":"眨眼","charge_pre":"开始充电","charging_loop":"充电","charge_pst":"结束充电","sleep_pre":"进入休眠","sleep_loop":"休眠","wake_up":"唤醒","sleep_from_charge":"充电转休眠","charge_from_sleep":"休眠转充电","carry_loop":"搬运","pickup":"吸取","putdown":"卸货","dig_loop":"挖掘","build_loop":"建造","plant_loop":"种植","operate_loop":"操作与制作微肥","jump_up":"跳起","jump_down":"落地","climb_up":"跳梯上行","climb_down":"跳梯下行","fertilize_loop":"施肥与作物照料","harvest_loop":"收割","capture_wait":"等待捕获","capture":"捕获","trussed":"捆绑","escape":"解除捆绑","jump_gap":"跨越空隙","fall_loop":"坠落","land":"落地","queue_loop":"排队等候"};const normalLabels={...actions};function button(container,title,fn,active=false){
+ idle_loop:'待机',walk_loop:'行走',jump:'跳跃',look_around:'环顾',eat_loop:'进食',drink_loop:'饮用循环',poop:'排泄',lay_egg_pre:'产晶体',hatching_pre:'孵化前',hatching_pst:'破壳',growup:'长大',hug:'拥抱',gift:'赠礼',excited_loop:'雀跃',trussed:'捆绑',grooming_loop:'梳理循环',cc_working:'公寓休息',sleep_loop:'睡眠',float_loop:'漂浮',swim_loop:'游泳',split_loop:'分裂准备',split_pst:'分裂完成',death:'塌陷',ui:'图标',object:'实物'};for(const [k,v] of Object.entries(raw))actions[k]=L(v)}
+const robotLabels={};{const raw={"blink":"眨眼","charge_pre":"开始充电","charging_loop":"充电","charge_pst":"结束充电","sleep_pre":"进入休眠","sleep_loop":"休眠","wake_up":"唤醒","sleep_from_charge":"充电转休眠","charge_from_sleep":"休眠转充电","carry_loop":"搬运","pickup":"吸取","putdown":"卸货","dig_loop":"挖掘","build_loop":"建造","plant_loop":"种植","operate_loop":"操作与制作微肥","jump_up":"跳起","jump_down":"落地","climb_up":"跳梯上行","climb_down":"跳梯下行","fertilize_loop":"施肥与作物照料","harvest_loop":"收割","capture_wait":"等待捕获","capture":"捕获","trussed":"捆绑","escape":"解除捆绑","jump_gap":"跨越空隙","fall_loop":"坠落","land":"落地","queue_loop":"排队等候"};for(const [k,v] of Object.entries(raw))robotLabels[k]=L(v)};const normalLabels={...actions};const UI_EN={"史莱姆动作图鉴":"Slime Animation Gallery","← 返回百科":"← Back to the wiki","个角色 · ":" critters · ","套独立动画 · ":" solo animations · ","套双人动画":" duet animation","史莱姆":"Slimes","物品":"Items","转身 ↔":"Flip ↔","暂停":"Pause","上一帧":"Previous frame","下一帧":"Next frame","速度":"Speed","帧位置":"Frame","动作列表":"Clip list","生长阶段　":"Growth stage","刚剪完":"Freshly sheared","一阶":"Stage 1","二阶":"Stage 2","三阶":"Stage 3","四阶":"Stage 4","长满":"Full coat","史莱姆动作预览":"Slime animation preview"};
+function applyMotionUI(){
+ document.documentElement.lang='en';
+ document.title='Slime Animation Gallery · KAnim';
+ const map=[['h1','史莱姆动作图鉴']];
+ for(const [sel,zh] of map){const el=document.querySelector(sel);if(el)el.textContent=UI_EN[zh]||zh}
+ const back=document.querySelector('header small a');if(back)back.textContent=UI_EN["← 返回百科"];
+ const small=document.querySelector('header small');if(small)small.innerHTML=small.innerHTML.replace('26 个角色 · 79 套独立动画 · 1 套双人动画','26 critters · 79 solo animations · 1 duet animation');
+ const filters=document.querySelectorAll('#filters button');if(filters[0])filters[0].textContent=UI_EN["史莱姆"];if(filters[1])filters[1].textContent=UI_EN["物品"];
+ const flip=$('flip');if(flip)flip.textContent=UI_EN["转身 ↔"];
+ const play=$('play');if(play)play.textContent=UI_EN["暂停"];
+ $('prev').title=UI_EN["上一帧"];$('next').title=UI_EN["下一帧"];
+ $('speed').setAttribute('aria-label',UI_EN["速度"]);$('seek').setAttribute('aria-label',UI_EN["帧位置"]);$('list').setAttribute('aria-label',UI_EN["动作列表"]);
+ $('cv').setAttribute('aria-label',UI_EN["史莱姆动作预览"]);
+ const coatLabel=document.querySelector('#coatPanel label');if(coatLabel)coatLabel.textContent=UI_EN["生长阶段　"];
+ for(const o of $('coat').options)o.textContent=UI_EN[o.textContent]||o.textContent;
+ const foot=document.querySelector('footer');if(foot){const div=foot.firstChild;div.textContent='Reads KAnim data bundled with the wiki. Space toggles playback and arrow keys step frames. Quick actions filter by species and growth stage; raw clips stay in the clip list.\nFacilities are position guides only; the camera follows each animation. Pathing, sounds, collisions and products in game are controlled by the mod.\nSlime Expansion Pack 0.8.7 · 79 solo animations and 1 royal duet.'}
+}function button(container,title,fn,active=false){
  const b=document.createElement('button');b.textContent=title;b.onclick=fn;b.setAttribute('aria-pressed',active);$(container).append(b);return b
 }
 const thumbs=new Map();const isItem=i=>records[i][0].startsWith("pudding_item_");
@@ -286,7 +308,7 @@ function galleryThumb(id,img){
 function picker(){
  $('cast').replaceChildren();
  Array.from($('filters').children).forEach((b,i)=>{b.setAttribute('aria-pressed',group===i);b.onclick=()=>{group=i;select(records.findIndex((_,j)=>isItem(j)===!!i),'')}});
- records.forEach(([,n],i)=>{
+ records.forEach(([_,rawN],i)=>{const n=L(rawN);void rawN;
   if(isItem(i)!==!!group)return;
   const btn=button('cast',n,()=>select(i,phase),i===index);
   const img=document.createElement('i');btn.prepend(img);
@@ -303,72 +325,72 @@ function motionProfile(base,phase){
  const add=(key,label)=>{quick[key]=label||actions[key]||key};
  const seq=(key,label,parts)=>{series[key]={label,parts:parts||[key+'_pre',key==='cc_working'?key:key+'_loop',key+'_pst']}};
  if(base.startsWith('pudding_item_'))return {quick:actions,series};
- if(phase==='_crystal')return {quick:{idle:'静置',hatching_pre:'孵化前',hatching_pst:'破壳',ui:'图标'},series};
+ if(phase==='_crystal'){const q={};for(const [k,v] of Object.entries({idle:'静置',hatching_pre:'孵化前',hatching_pst:'破壳',ui:'图标'}))q[k]=L(v);return {quick:q,series};}
  if(base.startsWith('pudding_bionic_')){
   add('idle_loop');add('walk_loop');
   for(const k of Object.keys(robotLabels))add(k,robotLabels[k]);
-  add('idle_peek','张望');add('idle_bounce','原地弹跳');
-  seq('recharge','充电全过程',['charge_pre','charging_loop','charge_pst']);
-  seq('carry','搬运全过程',['pickup','carry_loop','putdown']);
-  seq('captureUnit','捕获与释放',['capture_wait','capture','trussed','escape']);
-  if(base.endsWith('_2'))add('build_loop','建造与烹饪');
-  if(base.endsWith('_3'))add('operate_loop','操作与烹饪');
-  if(base.endsWith('_4'))add('operate_loop','操作、烹饪、研究与驾驶');
+  add('idle_peek',L('张望'));add('idle_bounce',L('原地弹跳'));
+  seq('recharge',L('充电全过程'),['charge_pre','charging_loop','charge_pst']);
+  seq('carry',L('搬运全过程'),['pickup','carry_loop','putdown']);
+  seq('captureUnit',L('捕获与释放'),['capture_wait','capture','trussed','escape']);
+  if(base.endsWith('_2'))add('build_loop',L('建造与烹饪'));
+  if(base.endsWith('_3'))add('operate_loop',L('操作与烹饪'));
+  if(base.endsWith('_4'))add('operate_loop',L('操作、烹饪、研究与驾驶'));
   return {quick,series};
  }
  add('idle_loop');add('walk_loop');add('jump');add('float_loop');add('swim_loop');
- if(pop||is('bubble')&&adult)add('turn','转身');
+ if(pop||is('bubble')&&adult)add('turn',L('转身'));
  if(is('bubble')){
-  add('bubble_bath','泡泡浴');
+  add('bubble_bath',L('泡泡浴'));
   if(adult){
    for(const k of ['bubble_play','bubble_lift','bubble_fly','bubble_land'])add(k);
-   seq('flight','泡泡飞行',['bubble_lift','bubble_fly','bubble_fly','bubble_land']);
+   seq('flight',L('泡泡飞行'),['bubble_lift','bubble_fly','bubble_fly','bubble_land']);
   }
  }
  if(is('lightning')){
   add('power_sleep_loop');add('grumpy_loop');
-  if(adult){add('button_loop');add('excited_loop','给引雷针充能')}
-  seq('plug','接线吸电',['sleep_pre','sleep_loop','power_sleep_loop','sleep_pst']);
+  if(adult){add('button_loop');add('excited_loop',L('给引雷针充能'))}
+  seq('plug',L('接线吸电'),['sleep_pre','sleep_loop','power_sleep_loop','sleep_pst']);
  }
  if(is('starlight')){
-  seq('solar','日照蓄能');
-  seq('astral','夜间冥想',['astral_pre','astral_loop','astral_pst']);
+  seq('solar',L('日照蓄能'));
+  seq('astral',L('夜间冥想'),['astral_pre','astral_loop','astral_pst']);
   if(adult)for(const k of ['astral_call','astral_release'])add(k);
  }else if(is('experiment')){
-  seq('suction','吸食与吞咽',['eat_pre','suction_loop','eat_pst']);
-  add('suction_loop');add('poop','排出树液');
- }else if(!is('resin','lightning','pop_charged','queen'))seq('eat','进食');
- if(royal||pop||is('blue','verdant','tidal','amber','frost','mud','firefly','pudding','cat'))seq('yum',pop?'食用 TNT':'喜爱食物');
- if(is('mossy','resin'))seq('inhale',is('resin')?'吸食液体':'吸水');
+  seq('suction',L('吸食与吞咽'),['eat_pre','suction_loop','eat_pst']);
+  add('suction_loop');add('poop',L('排出树液'));
+ }else if(!is('resin','lightning','pop_charged','queen'))seq('eat',L('进食'));
+ if(royal||pop||is('blue','verdant','tidal','amber','frost','mud','firefly','pudding','cat'))seq('yum',pop?L('食用 TNT'):L('喜爱食物'));
+ if(is('mossy','resin'))seq('inhale',is('resin')?L('吸食液体'):L('吸水'));
  if(royal||is('blue','verdant','mud','frost','amber','tidal','pudding','bubble','firefly','gamma','smooth')||pop)add('poop');
- if(!is('lightning','experiment','bubble')&&!(young&&is('blazingsteel')))add('react_happy',pop&&adult?'开心与快乐爆发':'开心');
- seq('drink','直饮器');seq('drink_cramped','狭窄处饮用');
+ if(!is('lightning','experiment','bubble')&&!(young&&is('blazingsteel')))add('react_happy',pop&&adult?L('开心与快乐爆发'):L('开心'));
+ seq('drink',L('直饮器'));seq('drink_cramped',L('狭窄处饮用'));
  if(adult){
-  seq('grooming','梳理站');seq('cc_working','动物公寓');
-  if(is('resin','mossy')){seq('shearing','修剪站');add('sheared_loop','剪后')}
+  seq('grooming',L('梳理站'));seq('cc_working',L('动物公寓'));
+  if(is('resin','mossy')){seq('shearing',L('修剪站'));add('sheared_loop',L('剪后'))}
   if(!royal){
-   if(!ultimate)seq('lay',is('bubble','lightning')?'产蛋':'产晶体',['lay_egg_pre','lay_egg_pst']);
-   seq('fission','寿终分裂',['split_loop','split_pst']);
+   if(!ultimate)seq('lay',is('bubble','lightning')?L('产蛋'):L('产晶体'),['lay_egg_pre','lay_egg_pst']);
+   seq('fission',L('寿终分裂'),['split_loop','split_pst']);
    if(!ultimate&&!pop){
-    seq('hug','拥抱');
+    seq('hug',L('拥抱'));
     if(!is('lightning'))add('excited_loop');
-    if(!is('pudding'))add('gift',is('lightning','bubble')?'拥抱收尾':'赠礼');
+    if(!is('pudding'))add('gift',is('lightning','bubble')?L('拥抱收尾'):L('赠礼'));
    }
   }else if(is('princess')){
-   seq('call','呼叫皇后',['call_pre','call_loop']);
-   seq('speak','星际通话',['hug_pre','hug_loop','hug_pst']);
-   add('emote_happy','通话成功');
+   seq('call',L('呼叫皇后'),['call_pre','call_loop']);
+   seq('speak',L('星际通话'),['hug_pre','hug_loop','hug_pst']);
+   add('emote_happy',L('通话成功'));
   }
  }else{
-  seq('call','呼叫成体');add('growup');add('incubator_idle_loop','孵化器内');add('incubator_variant','孵化器互动');
+  seq('call',L('呼叫成体'));add('growup');add('incubator_idle_loop',L('孵化器内'));add('incubator_variant',L('孵化器互动'));
  }
- if(young&&!ultimate||is('firefly','gamma','experiment','lightning'))seq('sleep','入睡与醒来');
- add('trussed');add('escape','解除捆绑');add('trapped','受困');add('death');
+ if(young&&!ultimate||is('firefly','gamma','experiment','lightning'))seq('sleep',L('入睡与醒来'));
+ add('trussed');add('escape',L('解除捆绑'));add('trapped',L('受困'));add('death');
  for(const key of ['eat_loop','drink_loop','sleep_loop','grooming_loop','cc_working','split_loop','split_pst','solar_pre','solar_loop','solar_pst','astral_pre','astral_loop','astral_pst'])
   if(Object.values(series).some(s=>s.parts.includes(key)))add(key);
  if(series.lay)add('lay_egg_pre',series.lay.label);
  if(is('blazingsteel')&&adult)for(const key of ['smelt_pre','smelt_loop','smelt_pst'])add(key);
- add('fall','下落');add('land','落地');
+ add('fall',L('下落'));add('land',L('落地'));
  return {quick,series};
 }
 let profile={quick:{},series:{}},familyRig=null;
@@ -381,14 +403,14 @@ function seriesFrames(stem,repeat){
 async function select(i,p){
  const task=++serial;
  actor=null;
- index=i;group=isItem(i)?1:0;const [base,name]=records[i];phase=assets[base+p]?p:'';
+ index=i;group=isItem(i)?1:0;const [base,rawName]=records[i];const name=EN?(MOTION_EN[rawName]||rawName):rawName;phase=assets[base+p]?p:'';
  const id=base+phase;
  picker();$('stages').replaceChildren();
- if(!group&&!base.startsWith('pudding_bionic_'))for(let [s,l] of [['','成体'],['_baby','幼体'],['_crystal',['pudding_bubble_slime','pudding_lightning_slime'].includes(base)?'蛋':'晶体']]){
+ if(!group&&!base.startsWith('pudding_bionic_'))for(let [s,rawL] of [['','成体'],['_baby','幼体'],['_crystal',['pudding_bubble_slime','pudding_lightning_slime'].includes(base)?'蛋':'晶体']]){const l=L(rawL);
   if(assets[base+s])button('stages',l,()=>select(i,s),s===phase)
-  else if(s==='_crystal'&&base==='pudding_pop_charged_slime')button('stages','普通晶体',()=>select(records.findIndex(row=>row[0]==='pudding_pop_slime'),s),false)
+  else if(s==='_crystal'&&base==='pudding_pop_charged_slime')button('stages',L('普通晶体'),()=>select(records.findIndex(row=>row[0]==='pudding_pop_slime'),s),false)
  }
- $('title').textContent=group||base==='pudding_cat_slime'?name:([14,15].includes(i)?'史莱姆'+name:name+'史莱姆');
+ $('title').textContent=group||base==='pudding_cat_slime'?name:([14,15].includes(i)?(EN?'Slime ':L('史莱姆'))+name:name+(EN?' Slime':L('史莱姆')));
  $('file').textContent=id+'_kanim';
  const isRoyal=['pudding_queen_slime','pudding_princess_slime'].includes(base);
  const [r,e,b,duet]=await Promise.all([openAsset(id),!phase&&assets[base+'_crystal']?openAsset(base+'_crystal'):base==='pudding_pop_charged_slime'&&!phase?openAsset('pudding_pop_slime_crystal'):null,phase==='_crystal'?openAsset(base+'_baby'):null,isRoyal?openAsset('pudding_family_hug'):null]);if(task!==serial)return;
@@ -399,25 +421,25 @@ async function select(i,p){
  $('list').replaceChildren();
  for(const n of r.clips.keys())$('list').add(new Option((actions[n]?actions[n]+'  ·  ':'')+n,n));
  $('sets').replaceChildren();
- if(id==='pudding_lightning_slime')button('sets','引雷针放电 ▶',()=>window.open('lightning.html','_blank','noopener'));
- if(isRoyal)for(const [k,label] of [['embrace','母女重逢'],['embrace_near','近身重逢']]){
+ if(id==='pudding_lightning_slime')button('sets',L('引雷针放电')+' ▶',()=>window.open('lightning.html'+(EN?'?lang=1':''),'_blank','noopener'));
+ if(isRoyal)for(const [k,rawLbl] of [['embrace','母女重逢'],['embrace_near','近身重逢']]){const label=L(rawLbl);
   if(!familyRig.clips.has(k))continue;
   $('list').add(new Option(label,'@'+k));button('sets',label+' ▶',()=>{choose('@'+k);toggle(true)})
  }
  if(id==='pudding_mossy_slime'){
-  $('list').add(new Option('绒苔生长 · 六档加速演示','@moss'));
-  button('sets','绒苔生长 ▶',()=>{choose('@moss');toggle(true)})
+  $('list').add(new Option(L('绒苔生长 · 六档加速演示'),'@moss'));
+  button('sets',L('绒苔生长')+' ▶',()=>{choose('@moss');toggle(true)})
  }
  if(id==='pudding_mossy_slime_baby')$('coat').value='2';
- if(r.clips.has('smelt_full'))button('sets','炼钢全过程 ▶',()=>{choose('smelt_full');toggle(true)});
- if(r.clips.has('starlight_full'))button('sets','星辉全过程 ▶',()=>{choose('starlight_full');toggle(true)});
+ if(r.clips.has('smelt_full'))button('sets',L('炼钢全过程')+' ▶',()=>{choose('smelt_full');toggle(true)});
+ if(r.clips.has('starlight_full'))button('sets',L('星辉全过程')+' ▶',()=>{choose('starlight_full');toggle(true)});
  for(const [k,{label,parts}] of Object.entries(profile.series)){
   if(!parts.every(v=>r.clips.has(v)))continue;
-  $('list').add(new Option(label+' · 连续演示','@'+k));button('sets',label+' ▶',()=>{choose('@'+k);toggle(true)})
+  $('list').add(new Option(label+(EN?' · sequence':' · 连续演示'),'@'+k));button('sets',label+' ▶',()=>{choose('@'+k);toggle(true)})
  }
  if(phase==='_crystal'){
-  clip='@birth';$('list').add(new Option('破壳全过程 · 孵化与幼崽','@birth'));
-  button('sets','破壳全过程 ▶',()=>{choose('@birth');toggle(true)})
+  clip='@birth';$('list').add(new Option(L('破壳全过程 · 孵化与幼崽'),'@birth'));
+  button('sets',L('破壳全过程')+' ▶',()=>{choose('@birth');toggle(true)})
  }else if(group)clip='object';else if(id==='pudding_bubble_slime')clip='bubble_fly';else if(id==='pudding_bubble_slime_baby')clip='bubble_bath';else if(!Object.hasOwn(profile.quick,clip)||!r.clips.has(clip))clip='idle_loop';
  choose(clip)
 }
@@ -430,7 +452,7 @@ function current(){
  return {fps:30,n:Math.round(duration*30)}
 }
 function choose(n){if(!actor)return;
- const seqName=['smelt_full','starlight_full'].includes(n)?actions[n]:n==='@birth'?'破壳全过程':n==='@moss'?'绒苔生长':n==='@embrace'?'母女重逢':n==='@embrace_near'?'近身重逢':setLabel(n.slice(1));
+ const seqName=['smelt_full','starlight_full'].includes(n)?actions[n]:n==='@birth'?L('破壳全过程'):n==='@moss'?L('绒苔生长'):n==='@embrace'?L('母女重逢'):n==='@embrace_near'?L('近身重逢'):setLabel(n.slice(1));
  if(/^(@shearing|shear|shear_pre|shearing_pre|shearing_loop|shear_loop)$/.test(n))$('coat').value='5';
  if(n==='sheared_loop')$('coat').value='0';
  if(n.startsWith('scale_growth_'))$('coat').value=String(Number(n.slice(-1))+1);
@@ -442,7 +464,7 @@ function choose(n){if(!actor)return;
  paint(0)
 }
 function paint(i){
- frame=i;const q=current();$('count').textContent=(i+1)+' / '+q.n+' 帧';$('seek').value=i;
+ frame=i;const q=current();$('count').textContent=(i+1)+' / '+q.n+(EN?' frames':' 帧');$('seek').value=i;
  let s=1.17/(!phase&&[13,15].includes(index)?1.84:1),x=360,y=328;
  if(index===12&&!phase&&/^(starlight_full|astral_|solar_)/.test(clip))s=.98;
  let [name,j]=familyAction(clip)?[clip.slice(1),i]:clip==='@moss'?['idle_loop',i]:clip.startsWith('@')&&clip!=='@birth'?timeline(actor,clip.slice(1),i/q.fps,clip==='@drink'?4:clip==='@inhale'?3:1):[clip,i];
@@ -500,7 +522,7 @@ function paint(i){
  draw(ctx,actor,name,j,x,y,s,mirrored,egg,step?5:Number($('coat').value));
  facility(true)
 }
-function toggle(value){playing=value;$('play').textContent=playing?'暂停':'播放'}
+function toggle(value){playing=value;$('play').textContent=playing?L('暂停'):L('播放')}
 function move(step){
  if(!actor)return;toggle(false);const q=current();
  let i=(frame+step+q.n)%q.n;pos=i/q.fps;paint(i)
@@ -529,7 +551,17 @@ $('coat').onchange=()=>{
 $('flip').onclick=()=>{flip=!flip;if(actor)paint(frame)};
 $('seek').oninput=e=>move(Number(e.target.value)-frame);
 document.onkeydown=e=>{if(e.defaultPrevented||e.isComposing||e.altKey||e.ctrlKey||e.metaKey||e.target.isContentEditable||e.target.closest?.('input,select,textarea,button,a,summary,[role="button"]'))return;if(e.code==='Space'){e.preventDefault();toggle(!playing)}if(['ArrowLeft','ArrowRight'].includes(e.code)){e.preventDefault();move(e.code==='ArrowRight'?1:-1)}};
-window.onunhandledrejection=e=>$('stamp').textContent=String(e.reason);
+window.onunhandledrejection=e=>$('stamp').textContent=String(e.reason);if(EN)applyMotionUI();
+const langSel=document.getElementById('lang');
+if(langSel){
+ langSel.value=WIKI_LANG;
+ langSel.onchange=()=>{
+  try{localStorage.setItem('pudding-slimes-lang',langSel.value)}catch(e){}
+  const u=new URL(location.href);
+  u.searchParams.set('lang',langSel.value);
+  location.replace(u.href);
+ };
+}
 const request=location.hash.slice(1).replace(/^pudding_item_slimegel$/,'pudding_item_gel'),stageRequest=request.match(/(_crystal|_baby)$/)?.[0]||'',baseRequest=stageRequest?request.slice(0,-stageRequest.length):request;select(Math.max(0,records.findIndex(x=>x[0]===baseRequest)),stageRequest);requestAnimationFrame(tick)
 document.addEventListener('puddingthemechange',()=>{if(!actor)return;const shown=frame>=0?frame:0;frame=-1;paint(shown)});
 </script></html>

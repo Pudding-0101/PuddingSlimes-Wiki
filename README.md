@@ -21,6 +21,8 @@
 
 用条目名称或配方原料搜索，打开条目后复制地址栏链接即可分享。页面按 **0.8.7** 整理，后续版本的内容可能尚未收录。
 
+百科默认跟随浏览器语言：中文浏览器显示中文，其他语言显示英文。右上角语言下拉可随时切换为中文、英文或中英对照（动作图鉴与引雷针演示页为中文、英文两档），手动选择会保存在本浏览器；地址栏的 `?lang=0`、`?lang=1`、`?lang=2` 优先级最高，便于分享指定语言的链接。动作图鉴与引雷针演示页暂无中英对照档。
+
 右上角可切换亮色与暗色主题。首次打开时跟随系统设置，浏览器允许时会记住你的选择。即使浏览器禁用本地存储，百科与内嵌动作图鉴也会在当前页面内同步切换。
 
 [单独打开动作图鉴](https://pudding-0101.github.io/PuddingSlimes-Wiki/motion.html) 后，可在史莱姆与物品之间切换。选择角色后，可按其生长阶段查看成体、幼崽、蛋或晶体动作，调整播放速度或转身。按钮、滑块和下拉列表获得焦点时，保留各自的键盘操作。快捷栏只列出当前品种和阶段适用的动作，完整片段可在下拉列表中查看。动作仅供预览，寻路和交互以游戏内表现为准。
@@ -63,7 +65,7 @@
 
 [Browse in English](https://pudding-0101.github.io/PuddingSlimes-Wiki/?lang=1) or open the [care package planner](https://pudding-0101.github.io/PuddingSlimes-Wiki/supplies.html?lang=1). The 0.8.7 guide covers continuous wine aging and Culture Dish priorities. The animation gallery includes lightning discharge and the royal reunion. Story and unlock details may contain spoilers.
 
-For offline use, extract the entire ZIP and open index.html in a recent version of Chrome or Edge. Keep `index.html`, `motion.html`, `lightning.html`, `supplies.html`, `assets/`, and `data/` together. Use the language selector for Chinese, English or both. The theme button in the top corner switches between light and dark; the first visit follows your system preference, and your choice is remembered in this browser. On the animation page, use Space to pause and the left and right keys to step through frames when focus is outside the controls.
+For offline use, extract the entire ZIP and open index.html in a recent version of Chrome or Edge. Keep `index.html`, `motion.html`, `lightning.html`, `supplies.html`, `assets/`, and `data/` together. The wiki follows your browser language by default: Chinese browsers see Chinese, everything else sees English. The language selector offers Chinese, English or both, remembers your choice in this browser, and a `?lang=0/1/2` link always wins for sharing. The theme button in the top corner switches between light and dark; the first visit follows your system preference, and your choice is remembered in this browser. On the animation page, use Space to pause and the left and right keys to step through frames when focus is outside the controls.
 
 The embedded gallery and the guide can switch themes together even when storage is disabled. Keep the root copies of `supplies.json` and `supplies.csv` identical to the files in `data/` for existing download links.
 

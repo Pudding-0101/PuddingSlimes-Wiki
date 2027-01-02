@@ -1,12 +1,36 @@
 <!DOCTYPE html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>闪电史莱姆 · 引雷针放电</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#161c2b;color:#f1f5ff;font:16px/1.6 system-ui,"Microsoft Yahei",sans-serif}main{width:min(940px,95%);margin:4vh auto}header,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between}h1{font-size:clamp(19px,4vw,28px);margin:0}small{color:#91b5c9;letter-spacing:.14em}canvas{width:100%;display:block;border-radius:12px;background:#202c43;margin:16px 0}button{cursor:pointer;font:inherit;background:#34415e;border:0;color:white;padding:6px 14px;border-radius:7px}button[aria-pressed=true],b{color:#ffe18c}button[aria-pressed=true]{box-shadow:inset 0 0 0 1px #ffe18c}input{flex:1;min-width:70px;accent-color:#ffc55d}p{color:#c6d5e6}footer{font-size:12px;color:#91a7bf;margin-top:22px}output{font-variant-numeric:tabular-nums}</style>
-<main><small>动物图鉴　/　闪电史莱姆</small><header><h1>引雷针放电</h1><b id=stage>加载动画…</b></header>
+<main><small>动物图鉴　/　闪电史莱姆</small><header><h1>引雷针放电</h1><b id=stage>加载动画…</b><select id=lang aria-label="语言 / Language" style="font:inherit;background:#34415e;border:0;color:white;padding:6px 10px;border-radius:7px"><option value="0">中文</option><option value="1">English</option></select></header>
 <canvas id=cv width=1080 height=520></canvas>
 <nav><button id=play>暂停</button><input id=seek type=range aria-label="动画进度" min=0 max=143 value=0><output id=clock></output></nav>
 <p>成年闪电史莱姆攒满 100 点静电后，给引雷针充能 2 秒。引雷针收到红转绿信号时放电，使半径 4 格内无遮挡的苦力怕史莱姆带电。</p>
 <nav id=jump><button data-i=0>充能</button><button data-i=48>等待信号</button><button data-i=72>放电</button><button data-i=96>转化后</button></nav>
 <footer>使用模组原有 KAnim。为便于观察，演示在充能结束 1 秒后切换信号。游戏中由自动化信号决定放电时间。<br>© 布丁及 PuddingSlimes 贡献者 · 动画素材 CC BY-NC-SA 4.0 · 图鉴解码与绘制代码 MPL-2.0</footer></main>
+
+<script>
+// 语言解析与 index.html 一致：?lang= 参数 → 上次选择 → 浏览器语言（非中文默认英文）。
+const WIKI_LANG=(()=>{const q=new URLSearchParams(location.search).get('lang');if(q==='0'||q==='1')return q;try{const v=localStorage.getItem('pudding-slimes-lang');if(v==='0'||v==='1')return v}catch(e){}try{const langs=navigator.languages||[navigator.language||'zh-CN'];for(const code of langs){if(/^zh\b|^zh-|^zh_/i.test(code))return '0';if(/^en\b/i.test(code))return '1'}}catch(e){}return '0'})();
+const LEN=WIKI_LANG==='1';
+const langBox=document.getElementById('lang');
+langBox.value=WIKI_LANG;
+langBox.onchange=()=>{try{localStorage.setItem('pudding-slimes-lang',langBox.value)}catch(e){}const u=new URL(location.href);u.searchParams.set('lang',langBox.value);location.replace(u.href)};
+if(LEN){
+ document.documentElement.lang='en';
+ document.title='Lightning Slime · Rod Discharge';
+ const el=(id)=>document.getElementById(id);
+ const T={};
+ const sw=(id,txt)=>{const n=el(id);if(n)n.textContent=txt};
+ const small=document.querySelector('main small');if(small)small.textContent='Critter guide / Lightning Slime';
+ const h1=document.querySelector('h1');if(h1)h1.textContent='Rod Discharge';
+ sw('stage','Loading animation…');
+ sw('play','Pause');
+ const seek=el('seek');if(seek)seek.setAttribute('aria-label','Progress');
+ const p=document.querySelector('main p');if(p)p.textContent='A grown Lightning Slime stores 100 static points, then charges a Lightning Rod for 2 s. When the rod receives a red-to-green signal it discharges, permanently charging Creeper Slimes within 4 unobstructed tiles.';
+ const jumps=document.querySelectorAll('#jump button');if(jumps[0])jumps[0].textContent='Charging';if(jumps[1])jumps[1].textContent='Await signal';if(jumps[2])jumps[2].textContent='Discharge';if(jumps[3])jumps[3].textContent='After change';
+ const foot=document.querySelector('footer');if(foot)foot.innerHTML='Uses the mod\u2019s original KAnim. For clarity, the demo flips the signal 1 s after charging ends; in game the automation signal decides the discharge time.<br>\u00a9 Pudding and PuddingSlimes contributors \u00b7 Animation assets CC BY-NC-SA 4.0 \u00b7 Gallery decoding and drawing code MPL-2.0';
+}
+</script>
 <script>
 function decode(build,anim){
  function view(b){
@@ -68,7 +92,7 @@ async function load(k){
 }
 function paint(i){
  const t=i/24,j=i-72,stage=i<48?0:i<72?1:i<96?2:3;
- el('stage').textContent=['01　静电充能','02　等待红转绿','03　引雷针放电','04　苦力怕史莱姆已带电'][stage];
+ el('stage').textContent=LEN?['01  Static charge','02  Await red-to-green','03  Rod discharge','04  Creeper Slimes charged'][stage]:['01　静电充能','02　等待红转绿','03　引雷针放电','04　苦力怕史莱姆已带电'][stage];
  buttons.forEach((b,n)=>b.setAttribute('aria-pressed',n===stage));
  el('clock').textContent=t.toFixed(2)+' / 6.00 s';el('seek').value=i;
  ctx.fillStyle='#202c43';ctx.fillRect(0,0,1080,520);
@@ -85,11 +109,11 @@ function paint(i){
  }
  if(j>=0&&j<14)draw(ctx,rod,'spark',j,852,371,.8);
  ctx.fillStyle='#e0ebf9';ctx.font='21px sans-serif';ctx.textAlign='center';
- ctx.fillText('引雷针',380,494);ctx.fillText(j>=0?'闪电苦力怕史莱姆':'苦力怕史莱姆',852,494);
- ctx.fillStyle=j<0?'#ff9292':'#72edb0';ctx.fillText(j<0?'● 红信号':'● 绿信号',92,44)
+ ctx.fillText(LEN?'Lightning Rod':'引雷针',380,494);ctx.fillText(j>=0?(LEN?'Charged Creeper Slime':'闪电苦力怕史莱姆'):(LEN?'Creeper Slime':'苦力怕史莱姆'),852,494);
+ ctx.fillStyle=j<0?'#ff9292':'#72edb0';ctx.fillText(j<0?(LEN?'● Red signal':'● 红信号'):(LEN?'● Green signal':'● 绿信号'),92,44)
 }
 function tick(now){if(playing&&last)pos=(pos+Math.min(100,now-last)*.024)%144;last=now;if(playing)paint(Math.floor(pos));requestAnimationFrame(tick)}
-function toggle(on){playing=on;el('play').textContent=on?'暂停':'播放'}
+function toggle(on){playing=on;el('play').textContent=on?(LEN?'Pause':'暂停'):(LEN?'Play':'播放')}
 Promise.all(Object.keys(banks).map(load)).then(()=>{
  el('play').onclick=()=>toggle(!playing);
  el('seek').oninput=e=>{toggle(false);paint(pos=+e.target.value)};
